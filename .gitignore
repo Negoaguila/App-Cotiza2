@@ -1,0 +1,27 @@
+# Dependencias
+/node_modules
+
+# Compilación de Next.js
+/.next/
+/out/
+/build
+/dist
+
+# Pruebas
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Variables de entorno: nunca se suben (solo .env.example, sin valores)
+.env*
+!.env.example
+
+# Varios
+.DS_Store
+*.pem
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+.vercel

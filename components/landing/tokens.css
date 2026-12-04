@@ -1,0 +1,200 @@
+/* ============================================================================
+   KIT DE LANDING — tokens.css
+   EL ÚNICO ARCHIVO QUE SE TEMATIZA. Los componentes del kit consumen SOLO estas
+   variables: cambias estos valores con la guía de marca del proyecto y toda la
+   landing cambia de piel sin tocar un .tsx.
+
+   Cómo se usa:
+   1. Tener aprobada la guía de marca (no inventes hex aquí).
+   2. Reemplazar TODOS los valores marcados "← reemplazar con la guía de marca".
+   3. Importar este archivo en app/globals.css DESPUÉS de @import "tailwindcss".
+   4. Verificar contraste AA (≥4.5:1 texto / ≥3:1 UI) con los valores finales.
+
+   Reglas que NO cambian al tematizar:
+   - Ni #000 ni #FFF puros; casi-negro y casi-blanco CON tinte.
+   - El acento va SOLO en CTA y dato clave (60-30-10) — el kit ya lo aplica así.
+   - --chip-bg y los color-mix derivados se recalculan solos desde --accent.
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── SUPERFICIES (3 niveles: base / elevada / hundida) — "Papel de obra" (claro).
+     Decisión 2026-10: el cliente trabaja a pleno sol, con guantes y en un Android de
+     gama media; en luz fuerte el modo claro se lee mejor. ── */
+  --bg: #f6f1e9;
+  --surface: #ffffff;
+  --surface-2: #ebe3d6;
+
+  /* ── TEXTO (tinta cálida, nunca #000) — AA medido sobre --bg: 15,9 / 6,9 / 5,4 ── */
+  --text-primary: #1b1713;
+  --text-secondary: #5a5148;
+  --text-tertiary: #675d52;
+
+  /* ── MARCA — naranja de obra (alta visibilidad). El naranja pleno se usa en fondos
+     de botón con TINTA encima (4,98:1) y como línea/borde; el texto naranja usa
+     --accent-text (4,95:1 sobre --bg) para pasar AA. ── */
+  --accent: #e8590c;
+  --accent-2: #e8590c;
+  /* Texto de acento PEQUEÑO (kickers, etiquetas, precios en acento): oscurecido de #B8400B a #A83A0A
+     para pasar AA (5,0:1 sobre el fondo tintado del mecanismo). El acento de los botones no cambia. */
+  --accent-text: #a83a0a;
+  /* Texto naranja SOBRE fondos tintados (chips, filas hundidas): AA 5,4:1 sobre #F4DCCA y 5,6:1 sobre #EBE3D6. */
+  --accent-text-tinta: #9c3709;
+  /* Acento de texto sobre el bloque invertido de cierre (CtaFinal). En claro ese bloque es tinta oscura: acento pleno (4,98:1). */
+  --accent-invertido: var(--accent);
+  --on-accent: #1b1713;
+
+  /* ── SEMÁNTICOS ── */
+  --color-error: #c62828;
+  --success: #1e7a44;   /* SOLO estado "cobrada": el dinero ya entró */
+
+  /* ── FORMA (radios del brand kit) ── */
+  --radius-card: 10px;
+  --radius-button: 6px;
+
+  /* ── ESCALA VIVA (rediseño 2026-10, plan viral §4): tamaños, no colores ──
+     Botón primario 56 px en la app (64 px en la landing); secundario 52 px.
+     Dato héroe (cifra de cobro) entre 56 y 88 px, según el ancho del teléfono. */
+  --btn-alto: 56px;
+  --btn-alto-landing: 64px;
+  --btn-alto-secundario: 52px;
+  --cifra-heroe-min: 56px;
+  --cifra-heroe-max: 88px;
+
+  /* ── TIPOGRAFÍA (Big Shoulders + Barlow, cargadas por next/font en layout.tsx) ── */
+  --font-display: var(--font-big-shoulders), 'Big Shoulders Respaldo Narrow', 'Big Shoulders Respaldo Arial', 'Arial Narrow', sans-serif;
+  --font-body: var(--font-barlow), 'Segoe UI', sans-serif;
+
+  /* ── SOMBRAS tintadas (calientes, no negras) ── */
+  --shadow-1: 0 1px 2px rgb(120 60 10 / 0.12);
+  --shadow-2: 0 12px 32px -12px rgb(184 64 11 / 0.35);
+
+  /* ── Capa premium: volumen de tarjetas y brillo de fondo según tema ── */
+  --tarjeta-a: #ffffff;
+  --tarjeta-b: #ffffff;
+  --tarjeta-c: #fdfbf7;
+  --tarjeta-borde: rgb(90 50 15 / 0.12);
+  --tarjeta-luz: rgb(255 255 255 / 0.9);
+  --tarjeta-sombra: 0 14px 26px -18px rgb(90 50 15 / 0.45);
+  /* Texto degradado (.texto-acento) en claro: sólido en --accent-text. El naranja pleno
+     no llega a 4,5:1 como texto (3,2 a 3,6:1 sobre --bg); el degradé se quita por contraste. */
+  --grad-1: var(--accent-text);
+  --grad-2: var(--accent-text);
+  --glow-op: 0.5;
+
+  /* ── Materia y luz: 5 niveles de elevación (sombras en capas, tintadas de cálido).
+     1 fila · 2 tarjeta · 3 elevada · 4 flotante (barras, avisos) · 5 modal ── */
+  --elev-1: 0 1px 1px rgb(90 50 15 / 0.08), 0 2px 5px -1px rgb(90 50 15 / 0.12);
+  --elev-2: 0 1px 2px rgb(90 50 15 / 0.1), 0 8px 16px -8px rgb(90 50 15 / 0.28);
+  --elev-3: 0 2px 4px rgb(90 50 15 / 0.1), 0 16px 28px -12px rgb(90 50 15 / 0.34);
+  --elev-4: 0 4px 8px rgb(90 50 15 / 0.12), 0 24px 44px -14px rgb(90 50 15 / 0.4);
+  --elev-5: 0 8px 16px rgb(90 50 15 / 0.14), 0 40px 80px -20px rgb(90 50 15 / 0.5);
+  --luz-borde: rgb(255 255 255 / 0.9);      /* filo de luz en el borde superior */
+  --superficie-hundida: color-mix(in oklab, var(--surface-2) 55%, var(--bg));
+  /* Botón primario con "labio" (profundidad inferior que se aplasta al tocar) */
+  --btn-labio: color-mix(in oklab, var(--accent) 58%, #1b1713);
+  --btn-luz: rgb(255 255 255 / 0.4);
+  --grano-op: 0.08;                          /* textura de papel sobre el fondo */
+  --canto-fila: rgb(90 50 15 / 0.1);          /* canto inferior de filas con esquina cortada */
+  --campo-hundido: rgb(90 50 15 / 0.14);      /* sombra interior de los campos */
+
+  /* ── DERIVADOS (se recalculan solos desde --accent) ── */
+  --chip-bg: color-mix(in oklab, var(--accent) 12%, transparent);
+}
+
+/* Modo oscuro: sigue el ajuste del teléfono (pensado para la noche; el claro es el
+   modo de trabajo). Mismos nombres de token, valores de la dirección "Pista de trabajo". */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14100d;
+    --surface: #241d16;
+    --surface-2: #0a0806;
+    --text-primary: #f2ece4;
+    /* Textos secundario y terciario aclarados de #A99C8C a #B3A595: AA (≥4,9:1) sobre las tarjetas oscuras. */
+    --text-secondary: #b3a595;
+    --text-tertiary: #b3a595;
+    /* Acento de texto en oscuro aclarado (#E8590C → #F27A3D) para textos pequeños: AA (≥4,9:1) sobre tarjetas. */
+    --accent-text: #f27a3d;
+    --accent-text-tinta: color-mix(in oklab, var(--accent) 55%, #f2ece4);
+    /* En oscuro el bloque invertido de cierre es crema: se usa el tono de texto del modo claro (#A83A0A, ≥4,5:1 con el halo). */
+    --accent-invertido: #a83a0a;
+    --on-accent: #14100d;
+    --color-error: #e5484d;
+    --success: #4cc38a;
+    --shadow-1: 0 1px 2px rgb(232 89 12 / 0.1);
+    --shadow-2: 0 12px 32px -12px rgb(232 89 12 / 0.35);
+    --tarjeta-a: color-mix(in oklab, #241d16 88%, #f2ece4);
+    --tarjeta-b: #241d16;
+    --tarjeta-c: color-mix(in oklab, #241d16 72%, #14100d);
+    --tarjeta-borde: transparent;
+    --tarjeta-luz: color-mix(in oklab, #f2ece4 9%, transparent);
+    --tarjeta-sombra: 0 14px 28px -18px rgb(0 0 0 / 0.7);
+    --grad-1: var(--accent);
+    --grad-2: color-mix(in oklab, var(--accent) 55%, #f2ece4);
+    --glow-op: 1;
+    --elev-1: 0 1px 1px rgb(0 0 0 / 0.4), 0 2px 5px -1px rgb(0 0 0 / 0.5);
+    --elev-2: 0 1px 2px rgb(0 0 0 / 0.45), 0 8px 16px -8px rgb(0 0 0 / 0.7);
+    --elev-3: 0 2px 4px rgb(0 0 0 / 0.5), 0 16px 28px -12px rgb(0 0 0 / 0.8);
+    --elev-4: 0 4px 8px rgb(0 0 0 / 0.5), 0 24px 44px -14px rgb(0 0 0 / 0.85);
+    --elev-5: 0 8px 16px rgb(0 0 0 / 0.55), 0 40px 80px -20px rgb(0 0 0 / 0.9);
+    --luz-borde: color-mix(in oklab, #f2ece4 10%, transparent);
+    --superficie-hundida: #0e0b08;
+    --btn-labio: color-mix(in oklab, var(--accent) 52%, #000);
+    --btn-luz: rgb(255 255 255 / 0.28);
+    --grano-op: 0.07;
+    --canto-fila: rgb(0 0 0 / 0.38);
+    --campo-hundido: rgb(0 0 0 / 0.5);
+    --chip-bg: color-mix(in oklab, var(--accent) 10%, transparent);
+  }
+}
+
+/* ============================================================================
+   EJEMPLO LLENO (referencia de cómo queda tematizado — NO copiar estos hex a
+   una app real: fallan el test de intercambiabilidad de diseño.
+   App ficticia de finanzas, modo oscuro DERIVADO, acento latón, display grotesk)
+
+:root {
+  --bg: #101216;
+  --surface: #171a21;
+  --surface-2: #12141a;
+  --text-primary: #e7e9ee;
+  --text-secondary: #9ca1ad;
+  --text-tertiary: #767c89;
+  --accent: #c9a24b;
+  --accent-2: #c9a24b;
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --font-display: 'Archivo', 'Helvetica Neue', sans-serif;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --shadow-1: 0 1px 2px rgb(5 6 10 / 0.5);
+  --shadow-2: 0 12px 32px -12px rgb(5 6 10 / 0.6);
+  --chip-bg: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+============================================================================ */
+
+/* Base mínima que el kit asume (no tematizar) */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+/* Foco de teclado visible en TODA la landing (accesibilidad — 07-PULIDO):
+   anillo del acento de marca, nunca el outline azul por defecto del navegador.
+   Se aplica globalmente en vez de por componente para no perder ningún enlace
+   o botón del kit (header, CTA, acordeón del FAQ, dots del carrusel, footer). */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-button);
+}

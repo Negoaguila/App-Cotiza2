@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@import "../components/landing/tokens.css";
+
+/* Respaldos de Big Shoulders mientras carga la fuente real. Con la letra del sistema el titular
+   envuelve en otro número de líneas y el botón salta (CLS 0,21). Estos respaldos escalan el ancho
+   de Arial Narrow y de Arial al de Big Shoulders 700 (0,98 y 0,80), así el texto ocupa lo mismo. */
+@font-face {
+  font-family: "Big Shoulders Respaldo Narrow";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold");
+  font-weight: 700;
+  size-adjust: 98%;
+}
+@font-face {
+  font-family: "Big Shoulders Respaldo Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 700;
+  size-adjust: 80%;
+}
+
+/* Impresión de la cotización ("Descargar PDF" usa window.print(), sin backend):
+   si el teléfono está en modo oscuro, al imprimir se fuerzan los tokens claros
+   para que el papel/PDF nunca salga con texto casi blanco sobre blanco. */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #f4f1ec;
+    --surface-2: #ffffff;
+    --text-primary: #14100d;
+    --text-secondary: #4a4038;
+    --text-tertiary: #7a6f63;
+  }
+}
+
+/* ── DOCUMENTO que recibe el cliente final (components/app/DocumentoCotizacion) ──
+   Es papel: siempre claro, en pantalla y al imprimir. Sus variables son propias
+   (no dependen del tema oscuro de la app); el color de marca llega del negocio. */
+.documento {
+  --d-bg: #ffffff;
+  --d-text: #1b1713;
+  --d-muted: #5f574d;
+  --d-line: #e4ded5;
+  --d-soft: #f6f3ee;
+  background: var(--d-bg);
+  color: var(--d-text);
+  font-family: var(--font-body);
+  border-left: 3px solid var(--d-brand, #e8590c);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+/* Estilos alternativos del documento: sin borde lateral de acento ni esquina cortada. */
+.documento[data-plantilla="taller"] { border-left: 0; }
+.documento[data-plantilla="minimal"] { border-left: 0; clip-path: none; box-shadow: 0 0 0 1px var(--d-line), 0 12px 32px -14px rgb(0 0 0 / 0.35) !important; }
+
+/* Foco visible en toda la app (teclado y lector de pantalla): el outline global
+   gana a `outline-none` de los componentes porque está fuera de las capas. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes cy-pulso {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes cy-onda {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes cy-brillo {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cy-anim { animation: none !important; }
+}
+
+/* Impresión: una sola hoja limpia con el documento y nada más. */
+@page { margin: 12mm; }
+@media print {
+  html, body { background: #ffffff !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main { min-height: 0 !important; padding: 0 !important; display: block !important; }
+  .documento { clip-path: none; border-left-width: 0; box-shadow: none !important; break-inside: avoid; }
+}
+
+/* ── Capa premium (solo tonos de la propia paleta; sin degradé multicolor) ── */
+/* Degradé tonal del acento: en claro de naranja oscuro a naranja pleno; en oscuro, a naranja claro. */
+.texto-acento {
+  background-image: linear-gradient(100deg, var(--grad-1) 10%, var(--grad-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+/* Tarjeta con volumen: luz arriba, sombra abajo, borde de acento a la izquierda. */
+/* Tarjeta con volumen: luz arriba, sombra abajo (valores por tema en tokens.css). */
+.tarjeta {
+  background: linear-gradient(165deg, var(--tarjeta-a) 0%, var(--tarjeta-b) 38%, var(--tarjeta-c) 100%);
+  box-shadow: inset 0 1px 0 var(--tarjeta-luz), inset 0 0 0 1px var(--tarjeta-borde), var(--tarjeta-sombra);
+}
+.tarjeta-acento {
+  background: linear-gradient(165deg, color-mix(in oklab, var(--accent) 16%, var(--tarjeta-b)) 0%, var(--tarjeta-b) 60%, var(--tarjeta-c) 100%);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--accent) 30%, transparent), 0 16px 32px -18px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+.cy-glow { opacity: var(--glow-op, 1); }
+.borde-acento { border-left: 3px solid var(--accent); }
+/* Línea divisoria de sección: se desvanece en los bordes. */
+.divisor-seccion {
+  height: 1px;
+  background-image: linear-gradient(90deg, transparent, color-mix(in oklab, var(--accent) 45%, transparent) 50%, transparent);
+}
+/* Sobre fondo invertido el degradé claro perdería contraste: acento sólido (--accent-invertido, por tema). */
+.invertido .texto-acento {
+  background-image: none;
+  color: var(--accent-invertido);
+  -webkit-text-fill-color: var(--accent-invertido);
+}
+
+/* ── Fase 1 · "Materia y luz" ──────────────────────────────────────────────── */
+/* Niveles de elevación para usar a mano (el 1 a 5 viene de tokens.css). */
+.elev-1 { box-shadow: var(--elev-1); }
+.elev-2 { box-shadow: inset 0 1px 0 var(--luz-borde), var(--elev-2); }
+.elev-3 { box-shadow: inset 0 1px 0 var(--luz-borde), var(--elev-3); }
+.elev-4 { box-shadow: inset 0 1px 0 var(--luz-borde), var(--elev-4); }
+.elev-5 { box-shadow: inset 0 1px 0 var(--luz-borde), var(--elev-5); }
+/* `clip-path` recorta la sombra exterior: en piezas con esquina cortada la sombra va en un
+   contenedor con esta clase (drop-shadow se calcula sobre la forma ya recortada). */
+.sombra-corte {
+  filter: drop-shadow(0 1px 1px color-mix(in oklab, var(--canto-fila) 120%, transparent)) drop-shadow(0 12px 14px color-mix(in oklab, var(--canto-fila) 150%, transparent));
+}
+
+/* Filas y bloques con la esquina cortada: luz arriba y canto abajo (sin sombra exterior). */
+[style*="clip-path"][class*="bg-[var(--surface)]"] {
+  background-image: linear-gradient(172deg, var(--tarjeta-a) 0%, var(--tarjeta-b) 45%, var(--tarjeta-c) 100%);
+  box-shadow: inset 0 1px 0 var(--luz-borde), inset 0 -3px 0 var(--canto-fila);
+}
+
+/* Campos "hundidos": se leen como un hueco donde se escribe, no como otra tarjeta. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+textarea,
+select {
+  box-shadow: inset 0 1px 3px var(--campo-hundido);
+}
+
+/* Botón primario con LABIO: profundidad inferior de 4 px que se aplasta al tocar.
+   Cubre todo botón o enlace con forma de botón y fondo de acento, sin tocar cada pantalla. */
+:is(a, button)[class*="radius-button"][class*="bg-[var(--accent)]"] {
+  background-image: linear-gradient(180deg, var(--btn-luz) 0%, transparent 55%);
+  box-shadow: inset 0 1px 0 var(--btn-luz), 0 4px 0 var(--btn-labio), 0 12px 20px -8px color-mix(in oklab, var(--accent) 50%, transparent);
+}
+:is(a, button)[class*="radius-button"][class*="bg-[var(--accent)]"]:is(:disabled, [aria-disabled="true"]) {
+  box-shadow: inset 0 1px 0 var(--btn-luz), 0 2px 0 var(--btn-labio);
+}
+:is(a, button)[class*="radius-button"][class*="bg-[var(--accent)]"]:not(:disabled):not([aria-disabled="true"]):active {
+  translate: 0 3px;
+  box-shadow: inset 0 1px 0 var(--btn-luz), 0 1px 0 var(--btn-labio), 0 4px 8px -4px color-mix(in oklab, var(--accent) 50%, transparent);
+}
+/* Los demás botones (secundarios, chips, filas) solo se hunden un poco. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button)[class*="radius-button"] { transition: scale 150ms ease-out, translate 150ms ease-out, box-shadow 150ms ease-out; }
+  :is(a, button)[class*="radius-button"]:not([class*="bg-[var(--accent)]"]):not(:disabled):active { scale: 0.97; }
+}
+
+/* Plano técnico: cuadrícula fina con cuadrícula mayor y marcas de cota, que se desvanece hacia abajo.
+   Va detrás del contenido de quien la lleva (usa isolation para no tapar el fondo ni el texto). */
+.plano { position: relative; isolation: isolate; }
+.plano::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--text-primary) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--text-primary) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in oklab, var(--accent) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--accent) 10%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 78%);
+}
+@media print { .plano::before { display: none; } }
+
+/* Orbe del micrófono: esfera con luz arriba y labio abajo; se hunde al tocar. */
+.orbe-boton {
+  background: radial-gradient(circle at 34% 26%, color-mix(in oklab, var(--accent) 62%, #fff) 0%, var(--accent) 52%, color-mix(in oklab, var(--accent) 84%, #000) 100%);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.45), inset 0 -8px 14px rgb(0 0 0 / 0.16), 0 6px 0 var(--btn-labio), 0 22px 30px -10px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.orbe-boton:not(:disabled):active {
+  translate: 0 4px;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.4), inset 0 -8px 14px rgb(0 0 0 / 0.16), 0 2px 0 var(--btn-labio), 0 8px 16px -8px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) { .orbe-boton { transition: translate 150ms ease-out, box-shadow 150ms ease-out; } }
+
+/* Textura de papel de obra sobre todo el lienzo: rompe el "plástico digital". Solo decorativa. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--grano-op);
+  background-size: 200px 200px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .12 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  body::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .85 0 0 0 0 .72 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+@media print { body::after { display: none; } }
+
+/* Cifra héroe: el número que manda en la pantalla (dinero). */
+.cifra-heroe {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  font-size: clamp(var(--cifra-heroe-min), 15vw, var(--cifra-heroe-max));
+}
+.cifra { font-variant-numeric: tabular-nums; }
+
+::selection { background: color-mix(in oklab, var(--accent) 32%, transparent); }
+
+/* El rayo de la «Y» destella una vez al cargar (firma de marca). */
+@keyframes cy-destello { 0% { opacity: 0.25; filter: brightness(1.6); } 40% { opacity: 1; filter: brightness(1.5); } 100% { opacity: 1; filter: none; } }
+.cy-destello { animation: cy-destello 700ms ease-out 250ms 1 both; }
+@media (prefers-reduced-motion: reduce) { .cy-destello { animation: none; } }
+@keyframes cy-pop { 0% { transform: scale(0.94); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.cy-pop { animation: cy-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 1; }
+@media (prefers-reduced-motion: reduce) { .cy-pop { animation: none; } }
+
+/* iOS Safari amplía la página al enfocar un campo con letra menor de 16 px: en móvil todos los campos miden 16 px. */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea { font-size: 16px !important; }
+}
+
+/* Texto responsive: párrafos, enlaces, botones y preguntas se reparten en líneas parejas (sin una sola palabra
+   suelta al final); los títulos se equilibran. No cambia tamaños ni colores. */
+p, li, dd, figcaption, label, a, button, summary { text-wrap: balance; }
+h1, h2, h3, h4 { text-wrap: balance; }
