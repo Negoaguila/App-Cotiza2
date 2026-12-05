@@ -12,7 +12,7 @@ import { ChevronRight, Mic, PenLine } from 'lucide-react';
 import { getDemoSession, type DemoSession } from '@/lib/demoSession';
 import { sembrarDatosSiHaceFalta, getCotizaciones, getPrecios, getClientes, type Cotizacion } from '@/lib/appData';
 import { paraSeguirHoy, resumenMes } from '@/lib/panel';
-import { CUPO_GRATIS, SEGUIMIENTO_DIAS, formatearMoneda } from '@/lib/plantilla';
+import { CUPO_GRATIS, SEGUIMIENTO_DIAS, formatearMoneda, redondear } from '@/lib/plantilla';
 import { useAjustes } from '@/lib/useAjustes';
 import { useCountUp } from '@/lib/useCountUp';
 import { BottomNav } from '@/components/app/BottomNav';
@@ -143,7 +143,7 @@ export default function Hoy() {
             <section aria-label={heroEsEspera ? 'Esperando respuesta' : 'Por cobrar'} className="bg-[var(--accent)] p-5 text-[var(--on-accent)]" style={cutCorner}>
               <p className="text-[12px] font-bold uppercase tracking-[0.06em]">{heroEsEspera ? 'Esperando respuesta' : 'Por cobrar'}</p>
               <p className="cifra-heroe mt-2">
-                {dinero(Math.round(heroEsEspera ? enEsperaAnimado : porCobrarAnimado))}
+                {dinero(redondear(heroEsEspera ? enEsperaAnimado : porCobrarAnimado, ajustes.moneda))}
               </p>
               <p className="mt-2 text-[16px] font-semibold">{heroEsEspera ? textoEspera : textoPorCobrar}</p>
             </section>
@@ -152,12 +152,12 @@ export default function Hoy() {
             <Entrada i={1} className="tarjeta mt-3 grid grid-cols-2 divide-x divide-[color-mix(in_oklab,var(--text-primary)_14%,transparent)]" style={cutCorner}>
               <section aria-label="Cotizado este mes" className="p-4">
                 <p className="min-h-[2.3em] text-[12px] font-bold uppercase leading-tight tracking-[0.06em] text-[var(--text-secondary)]">Cotizado este mes</p>
-                <p className="mt-1 text-[22px] font-bold cifra [font-family:var(--font-display)]">{dinero(Math.round(cotizadoAnimado))}</p>
+                <p className="mt-1 text-[22px] font-bold cifra [font-family:var(--font-display)]">{dinero(redondear(cotizadoAnimado, ajustes.moneda))}</p>
                 <p className="mt-0.5 text-[16px] text-[var(--text-secondary)]">{resumen.nCotizadas} {resumen.nCotizadas === 1 ? 'cotización' : 'cotizaciones'}</p>
               </section>
               <section aria-label={heroEsEspera ? 'Por cobrar' : 'Esperando respuesta'} className="p-4">
                 <p className="min-h-[2.3em] text-[12px] font-bold uppercase leading-tight tracking-[0.06em] text-[var(--text-secondary)]">{heroEsEspera ? 'Por cobrar' : 'Esperando respuesta'}</p>
-                <p className="cifra mt-1 text-[22px] font-bold [font-family:var(--font-display)]">{dinero(Math.round(heroEsEspera ? porCobrarAnimado : enEsperaAnimado))}</p>
+                <p className="cifra mt-1 text-[22px] font-bold [font-family:var(--font-display)]">{dinero(redondear(heroEsEspera ? porCobrarAnimado : enEsperaAnimado, ajustes.moneda))}</p>
                 <p className="mt-0.5 text-[16px] text-[var(--text-secondary)]">{heroEsEspera ? textoPorCobrarCorto : textoEsperaCorto}</p>
               </section>
             </Entrada>

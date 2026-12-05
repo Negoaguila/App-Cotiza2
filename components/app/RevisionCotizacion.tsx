@@ -12,7 +12,7 @@ import { ChevronLeft, Minus, Plus, Trash2, TriangleAlert } from 'lucide-react';
 import type { NoReconocido } from '@/lib/parte-de-voz';
 import { agregarPrecio, type Cliente, type CotizacionItem, type PriceItem } from '@/lib/appData';
 import { calcularTotales } from '@/lib/calculos';
-import { formatearMoneda, parsearMonto } from '@/lib/plantilla';
+import { formatearMoneda, parsearMonto, redondear } from '@/lib/plantilla';
 import { useAjustes } from '@/lib/useAjustes';
 import { useCountUp } from '@/lib/useCountUp';
 import { RESORTE } from '@/lib/movimiento';
@@ -450,7 +450,7 @@ export function RevisionCotizacion({
         </dl>
         <div className="mt-3 flex items-baseline justify-between border-t border-[color-mix(in_oklab,var(--text-tertiary)_25%,transparent)] pt-3">
           <span className="text-[12px] font-semibold uppercase tracking-[0.05em] text-[var(--text-secondary)]">Total</span>
-          <span className="cifra-heroe text-[var(--accent-text)]">{dinero(Math.round(totalAnimado))}</span>
+          <span className="cifra-heroe text-[var(--accent-text)]">{dinero(redondear(totalAnimado, ajustes.moneda))}</span>
         </div>
         <p className="mt-3 text-[16px] leading-snug text-[var(--text-tertiary)]">
           Válida por {ajustes.vigenciaDias} días. El impuesto es una tasa simple que configuras en Negocio; no es una factura.
