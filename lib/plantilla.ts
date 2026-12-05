@@ -37,12 +37,13 @@ export const DEFAULT_PAIS = 'CO';
 export const MONEDA_PLANTILLA = 'USD';
 
 /** Idiomas de dictado que ofrece la pantalla Negocio. */
-export const IDIOMAS_VOZ = ['es-CO', 'es-MX', 'es-PE', 'es-CL', 'es-EC', 'es-AR', 'es-US', 'es-ES'] as const;
+/** Mercado: solo Latinoamérica (los países de PAISES). */
+export const IDIOMAS_VOZ = ['es-CO', 'es-MX', 'es-PE', 'es-CL', 'es-EC', 'es-AR'] as const;
 
 /** Nombre legible del idioma de dictado (el código técnico solo lo usa el navegador). */
 export const ETIQUETAS_IDIOMA: Record<string, string> = {
   'es-CO': 'Español (Colombia)', 'es-MX': 'Español (México)', 'es-PE': 'Español (Perú)', 'es-CL': 'Español (Chile)',
-  'es-EC': 'Español (Ecuador)', 'es-AR': 'Español (Argentina)', 'es-US': 'Español (EE. UU.)', 'es-ES': 'Español (España)',
+  'es-EC': 'Español (Ecuador)', 'es-AR': 'Español (Argentina)',
 };
 
 export const VIGENCIA_DEFAULT_DIAS = 15;
@@ -52,9 +53,9 @@ export const VIGENCIA_DEFAULT_DIAS = 15;
 export const URL_GESTION_PLAN = process.env.NEXT_PUBLIC_HOTMART_GESTION ?? '';
 
 /** Nombre de la app tal como sale en el pie opcional del documento. */
-export const NOMBRE_APP = 'CotizaYa';
+export const NOMBRE_APP = 'Cotivak';
 
-/** Pie "Hecha con CotizaYa" del documento que recibe el cliente final. Es un
+/** Pie "Hecha con Cotivak" del documento que recibe el cliente final. Es un
  * motor de crecimiento: el comprador de la plantilla lo activa aquí (activo:
  * true) y puede cambiar el texto o el nombre. Viene apagado por defecto. */
 export const PIE_HECHA_CON = { activo: false, texto: `Hecha con ${NOMBRE_APP}` } as const;
@@ -66,10 +67,10 @@ export const SEGUIMIENTO_DIAS = 2;
  * (lo habitual: 7 días, el mínimo que ofrece Hotmart). Se usa en landing, paywall y documentos legales. */
 export const GARANTIA_DIAS = 7;
 
-/** Días de prueba gratis de los planes pagos: 7 en todas las apps. Se muestra en la oferta de la landing
+/** Días de prueba gratis de los planes pagos: 8 (decisión del dueño de Cotivak). Se muestra en la oferta de la landing
  * (`trialDias={PRUEBA_DIAS || undefined}` en app/page.tsx) y en el paywall. Con 0 no hay prueba y no se muestra.
  * Confirma en Hotmart que tu oferta tiene esa misma prueba antes de vender. */
-export const PRUEBA_DIAS = 7;
+export const PRUEBA_DIAS = 8;
 
 /** Cotizaciones gratis por mes calendario (plan gratis). Un solo lugar: pantallas, landing y legales lo leen de aquí. */
 export const CUPO_GRATIS = 3;
@@ -78,10 +79,10 @@ export const CUPO_GRATIS = 3;
  * Al cambiar de precio, edita SOLO este objeto (y los precios de tus ofertas en Hotmart).
  * Precios sugeridos: confirma tu oferta en Hotmart antes de vender. Cámbialos aquí y en Hotmart para que coincidan.
  * Regla: el anual equivale a 10 mensualidades (dos meses gratis): ano = mensual × 10 y mes = ano / 12.
- * diaTope: tope de la frase «menos de X al día» (12,99 / 30 = 0,43; se redondea hacia arriba a 0,50). */
+ * diaTope: tope de la frase «menos de X al día» (7,99 / 30 = 0,27; se redondea hacia arriba a 0,30). */
 export const PLANES = {
-  anual: { mes: 129.9 / 12, ano: 129.9, mesesGratis: 2 },
-  mensual: { mes: 12.99, diaTope: 0.5 },
+  anual: { mes: 79.9 / 12, ano: 79.9, mesesGratis: 2 },
+  mensual: { mes: 7.99, diaTope: 0.3 },
 } as const;
 
 /** "US$12,99" o "US$129,90": formato fijo de los precios de venta (no depende del navegador). Siempre dos decimales. */

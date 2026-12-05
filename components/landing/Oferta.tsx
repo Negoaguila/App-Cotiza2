@@ -15,7 +15,7 @@ import { MarkedCopy, warnCopy, warnRango } from './MarkedCopy';
 
 export interface PlanOferta {
   nombre: string;
-  /** La cifra DOMINANTE (36px), ya formateada (p. ej. "US$12,99"). */
+  /** La cifra DOMINANTE (36px), ya formateada (p. ej. "US$7,99"). */
   precioMes: string;
   sufijo?: string;
   ctaLabel: string;

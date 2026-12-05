@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Cotización — CotizaYa',
+  title: 'Cotización — Cotivak',
   description: 'Revisa, comparte o descarga esta cotización y lleva su seguimiento.',
 };
 

@@ -1,4 +1,4 @@
-// Capturas del pack de CotizaYa: `node scripts/capturas-pack.mjs`.
+// Capturas del pack de Cotivak: `node scripts/capturas-pack.mjs`.
 // Toma tres JPG de 390 × 844 px desde la app ya compilada (`npm run build` y luego `next start -p 3702`):
 //   <slug>-1-venta.jpg        primer pliegue de la landing
 //   <slug>-2-onboarding.jpg   primera pantalla del onboarding
@@ -11,7 +11,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 
-const SLUG = 'cotizaya';
+const SLUG = 'cotivak';
 const BASE = (process.env.CAPTURAS_BASE ?? 'http://localhost:3702').replace(/\/$/, '');
 const RAIZ = resolve(import.meta.dirname, '..');
 const DIR = resolve(process.env.CAPTURAS_DIR ?? join(RAIZ, '..', '..', 'pulido-capturas', `${SLUG}-pack`));
@@ -83,7 +83,7 @@ try {
       if (escena.sesion) {
         // Cuenta de muestra solo en este contexto aislado: nunca en la sesión real del navegador.
         await contexto.addInitScript((sesion) => {
-          window.localStorage.setItem('cotizaya_demo_session', JSON.stringify(sesion));
+          window.localStorage.setItem('cotivak_demo_session', JSON.stringify(sesion));
         }, escena.sesion);
       }
       const pagina = await contexto.newPage();

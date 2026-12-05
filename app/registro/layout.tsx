@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Crea tu cuenta gratis — CotizaYa',
+  title: 'Crea tu cuenta gratis — Cotivak',
   description: 'Crea tu cuenta y arma tu primera cotización. Sin tarjeta para empezar.',
 };
 

@@ -9,15 +9,15 @@ describe('USD()', () => {
     expect(USD(1250)).toBe('US$1.250,00');
     expect(USD(0.5)).toBe('US$0,50');
   });
-  it('el anual por mes (129,90 / 12 = 10,825) sale redondeado a US$10,83', () => {
-    expect(USD(PLANES.anual.mes)).toBe('US$10,83');
+  it('el anual por mes (79,90 / 12 = 6,658) sale redondeado a US$6,66', () => {
+    expect(USD(PLANES.anual.mes)).toBe('US$6,66');
   });
 });
 
 describe('precios de la plantilla en USD', () => {
-  it('mensual US$12,99 y anual US$129,90 (diez mensualidades)', () => {
-    expect(PLANES.mensual.mes).toBe(12.99);
-    expect(PLANES.anual.ano).toBe(129.9);
+  it('mensual US$7,99 y anual US$79,90 (diez mensualidades)', () => {
+    expect(PLANES.mensual.mes).toBe(7.99);
+    expect(PLANES.anual.ano).toBe(79.9);
   });
   it('los precios anual y mensual son coherentes', () => {
     expect(PLANES.anual.mes * 12).toBeCloseTo(PLANES.anual.ano, 10);
@@ -26,8 +26,8 @@ describe('precios de la plantilla en USD', () => {
     expect(PLANES.mensual.mes).toBeGreaterThan(PLANES.anual.mes);
     expect(PLANES.mensual.diaTope).toBeGreaterThanOrEqual(PLANES.mensual.mes / 30);
   });
-  it('prueba de 7 días y garantía de 7 días', () => {
-    expect(PRUEBA_DIAS).toBe(7);
+  it('prueba de 8 días y garantía de 7 días', () => {
+    expect(PRUEBA_DIAS).toBe(8);
     expect(GARANTIA_DIAS).toBe(7);
   });
   it('formatearMoneda muestra US$ con el locale del negocio', () => {

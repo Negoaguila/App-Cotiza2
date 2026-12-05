@@ -5,7 +5,7 @@ import { LEGAL } from '@/lib/legal';
 
 export const metadata: Metadata = {
   title: `Cookies y almacenamiento local — ${LEGAL.producto}`,
-  description: 'Qué almacena CotizaYa en tu navegador y cómo controlarlo.',
+  description: 'Qué almacena Cotivak en tu navegador y cómo controlarlo.',
 };
 
 const S = [
@@ -35,7 +35,7 @@ export default function Cookies() {
         <Tabla
           cabeza={['Nombre', 'Para qué', 'Tipo', 'Duración']}
           filas={[
-            ['cotizaya_demo_session / sesión de acceso', 'Mantener tu sesión, tu plan, tu cupo del mes y que aceptaste estos documentos', 'Necesaria', 'Hasta que cierres sesión'],
+            ['cotivak_demo_session / sesión de acceso', 'Mantener tu sesión, tu plan, tu cupo del mes y que aceptaste estos documentos', 'Necesaria', 'Hasta que cierres sesión'],
             ['Ajustes del negocio', 'Recordar tu país, moneda, impuesto, logo, color y términos', 'Necesaria', 'Hasta que los borres'],
             ['Tus datos de trabajo', 'Precios, clientes y cotizaciones guardados en tu dispositivo (en la versión conectada a servidor, en nuestra base de datos)', 'Necesaria', 'Hasta que los borres'],
             ['Origen de la visita', 'Guardar de qué enlace o campaña llegaste (utm), para atribuir la venta; no contiene datos personales', 'Preferencia', 'Hasta que lo borres'],

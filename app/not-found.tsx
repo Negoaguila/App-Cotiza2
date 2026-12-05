@@ -6,8 +6,8 @@ import { Entrada } from '@/components/app/Ui';
 import { Ilustracion } from '@/components/app/Ilustraciones';
 
 export const metadata: Metadata = {
-  title: 'Página no encontrada — CotizaYa',
-  description: 'La página que buscas no existe en CotizaYa.',
+  title: 'Página no encontrada — Cotivak',
+  description: 'La página que buscas no existe en Cotivak.',
 };
 
 export default function NoEncontrada() {

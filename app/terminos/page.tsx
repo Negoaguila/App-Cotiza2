@@ -6,7 +6,7 @@ import { CUPO_GRATIS } from '@/lib/plantilla';
 
 export const metadata: Metadata = {
   title: `Términos y Condiciones — ${LEGAL.producto}`,
-  description: 'Condiciones de uso de CotizaYa: el servicio, los planes, la garantía y tus responsabilidades.',
+  description: 'Condiciones de uso de Cotivak: el servicio, los planes, la garantía y tus responsabilidades.',
 };
 
 const S = [

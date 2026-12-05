@@ -1,6 +1,6 @@
 'use client';
 
-// Página de ventas de CotizaYa — 10 secciones,
+// Página de ventas de Cotivak — 10 secciones,
 // compuestas desde el kit de components/landing/.
 // Copy marcado de cada sección.
 // Modelo de monetización: onboarding-first REGISTRADO → el CTA lleva
@@ -33,7 +33,7 @@ const CTA_LABEL = 'Armar mi primera cotización';
 // oficio Electricista (suma de sus conceptos, lib/appData.ts → sembrarDatosSiHaceFalta). No es un dato inventado.
 const TOTAL_CAPTURA = tiposDeOficio('Electricista')[0].conceptos.reduce((acc, c) => acc + c.precio, 0);
 
-export default function LandingCotizaYa() {
+export default function LandingCotivak() {
   // Plan que la persona estaba viendo: viene de ?plan= o del último plan al que
   // le dio clic. "Entrar" y los CTA generales lo conservan hasta el paywall.
   const [plan, setPlan] = useState<PlanVisto>('anual');

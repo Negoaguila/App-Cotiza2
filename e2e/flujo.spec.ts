@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Flujo principal de CotizaYa de punta a punta, en el navegador, sin servicios reales.
+// Flujo principal de Cotivak de punta a punta, en el navegador, sin servicios reales.
 // La sesión de demostración se siembra en localStorage (igual que la app en modo local).
 
 const NEGOCIO = {
-  cotizaya_demo_session: JSON.stringify({
-    email: 'demo@cotizaya.test',
+  cotivak_demo_session: JSON.stringify({
+    email: 'demo@cotivak.test',
     oficio: 'Electricista',
     negocio: 'Eléctrica Demo',
     onboardingCompleto: true,
@@ -14,20 +14,20 @@ const NEGOCIO = {
     cotizacionesEsteMes: 0,
     ejemploVisto: true,
   }),
-  cotizaya_datos_semilla: '1',
-  cotizaya_precios: JSON.stringify([
+  cotivak_datos_semilla: '1',
+  cotivak_precios: JSON.stringify([
     { id: 'p1', nombre: 'Cambio de tomacorriente', precio: 25000 },
     { id: 'p2', nombre: 'Mano de obra', precio: 120000 },
   ]),
-  cotizaya_clientes: '[]',
-  cotizaya_cotizaciones: '[]',
+  cotivak_clientes: '[]',
+  cotivak_cotizaciones: '[]',
 };
 
 // Una cotización de ejemplo, como la deja la app al entrar por primera vez.
 const CON_EJEMPLO = {
   ...NEGOCIO,
-  cotizaya_clientes: JSON.stringify([{ id: 'c1', nombre: 'Doña Rosa', ejemplo: true }]),
-  cotizaya_cotizaciones: JSON.stringify([
+  cotivak_clientes: JSON.stringify([{ id: 'c1', nombre: 'Doña Rosa', ejemplo: true }]),
+  cotivak_cotizaciones: JSON.stringify([
     {
       id: 'cot-ejemplo-1',
       numero: 'COT-0001',

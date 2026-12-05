@@ -1,4 +1,4 @@
-// Gate de publicación de CotizaYa: `npm run verificar`. Sale con código 1 mientras falte algo.
+// Gate de publicación de Cotivak: `npm run verificar`. Sale con código 1 mientras falte algo.
 // No importa los .ts: lee el texto de la configuración (lib/plantilla.ts, lib/legal.ts) y del esquema SQL.
 // Si cambias la forma de esos bloques, ajusta también las expresiones de aquí.
 // Lee .env.local (si existe) además de process.env para las variables de conexión.
@@ -145,7 +145,7 @@ const sinEjemplo = [...variablesServidor].filter((v) => !new RegExp(`^${v}=`, 'm
 if (sinEjemplo.length) fallos.push(`Faltan en .env.example: ${sinEjemplo.join(', ')}`);
 else oks.push(`.env.example lista las ${variablesServidor.size} variables que lee el servidor`);
 
-console.log('Gate de publicación de CotizaYa');
+console.log('Gate de publicación de Cotivak');
 for (const m of oks) console.log(`  OK     ${m}`);
 for (const m of fallos) console.log(`  FALLA  ${m}`);
 if (fallos.length) {

@@ -44,12 +44,7 @@ export async function imagenOg() {
               <path d="M36 9 18 36h13l-4 19 19-27H33z" fill={TINTA} />
             </svg>
             <div style={{ display: 'flex', alignItems: 'flex-end', marginLeft: 22, fontFamily: 'Display', fontSize: 66, lineHeight: 1, letterSpacing: 1 }}>
-              <span style={{ display: 'flex', marginBottom: 1 }}>COTIZA</span>
-              <svg width="50" height="66" viewBox="0 0 36 46" style={{ marginLeft: -2 }}>
-                <path d="M0 0h10l13.5 22h-9.5z" fill={TINTA} />
-                <path d="M36 0H26L12.5 22H22z" fill={TINTA} />
-                <path d="M12.5 20h11l-3.6 10.5H26L11.5 46l4-14.5H9.5z" fill={NARANJA} />
-              </svg>
+              <span style={{ display: 'flex', marginBottom: 1 }}>{NOMBRE_APP.toUpperCase()}</span>
             </div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', marginTop: 44, fontFamily: 'Display', fontSize: 104, lineHeight: 1 }}>

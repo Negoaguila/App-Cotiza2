@@ -1,6 +1,6 @@
 // Marca de la app. Dos piezas, ambas en código (SVG), recoloreables con los tokens:
 //  · <Marca>  — el icono: cuadro naranja con el rayo (el mismo de app/icon.svg).
-//  · <Logo>   — el logotipo: «COTIZA» en la tipografía display y una «Y» propia cuyo tallo es el rayo.
+//  · <Logo>   — el logotipo: el nombre (NOMBRE_APP) en la tipografía display. <LetraY> queda disponible pero ya no se usa.
 // Para usar tu propio logo, cambia estas dos piezas (o pasa `logo` a Hero/FooterLegal).
 
 import { NOMBRE_APP } from '@/lib/plantilla';
@@ -55,8 +55,7 @@ export function Logo({
     >
       {icono && <Marca size={Math.round(tamano * 1.15)} className={claseIcono} />}
       <span aria-hidden="true" className="inline-flex items-baseline gap-[0.02em] font-extrabold uppercase leading-none tracking-[0.01em] [font-family:var(--font-display)]">
-        <span>Cotiza</span>
-        <LetraY alto={tamano * 1.0} className="-ml-[0.05em]" />
+        <span>{NOMBRE_APP}</span>
       </span>
     </span>
   );

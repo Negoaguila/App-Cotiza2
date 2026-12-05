@@ -1,5 +1,5 @@
 // Sesión LOCAL simulada (localStorage) para que la plantilla funcione de punta
-// a punta sin backend real — CotizaYa se vende como plantilla/código base
+// a punta sin backend real — Cotivak se vende como plantilla/código base
 // quien la compra conecta su propio
 // Supabase Auth (magic link/OTP) y Resend para el correo
 // real. Esta capa NUNCA se usa en producción — solo deja el flujo demostrable.
@@ -21,9 +21,9 @@ export interface DemoSession {
   consentimiento?: { version: string; fechaISO: string; terminos?: boolean; datos?: boolean };
 }
 
-const KEY = 'cotizaya_demo_session';
+const KEY = 'cotivak_demo_session';
 /** Cerrar sesión NO borra la cuenta: solo la deja "apagada" para poder volver a entrar con el mismo correo. */
-const KEY_SESION_OFF = 'cotizaya_sesion_off';
+const KEY_SESION_OFF = 'cotivak_sesion_off';
 
 export function mesDe(fecha: Date): string {
   return `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}`;
@@ -98,7 +98,7 @@ export function clearDemoSession(): void {
 // Plan que la persona estaba viendo en la landing: viaja con ella por
 // registro/entrar hasta el paywall, para que "Entrar" no le cambie la oferta.
 export type PlanVisto = 'anual' | 'mensual';
-const KEY_PLAN_VISTO = 'cotizaya_plan_visto';
+const KEY_PLAN_VISTO = 'cotivak_plan_visto';
 
 export function esPlanVisto(valor: string | null | undefined): valor is PlanVisto {
   return valor === 'anual' || valor === 'mensual';
@@ -128,7 +128,7 @@ export function recordarPlanDeLaUrl(): void {
 
 // Origen de la visita (utm_source / utm_medium / utm_campaign): se guarda al entrar y viaja al checkout de
 // Hotmart como `sck` para saber de qué anuncio o enlace vino cada venta. No contiene datos personales.
-const KEY_ORIGEN = 'cotizaya_origen';
+const KEY_ORIGEN = 'cotivak_origen';
 
 export function recordarOrigenDeLaUrl(): void {
   if (typeof window === 'undefined') return;

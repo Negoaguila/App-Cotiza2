@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Planes — CotizaYa',
+  title: 'Planes — Cotivak',
   description: 'Gratis para empezar; plan anual o mensual cuando lo necesites.',
   robots: { index: false, follow: false },
 };

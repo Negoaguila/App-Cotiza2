@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 // La app interna es privada: no debe aparecer en buscadores.
 export const metadata: Metadata = {
-  title: 'Hoy — CotizaYa',
+  title: 'Hoy — Cotivak',
   description: 'Lo que te deben, lo cotizado este mes y a quién darle seguimiento.',
   robots: { index: false, follow: false },
 };

@@ -59,11 +59,11 @@ export interface Cotizacion {
 }
 
 const KEYS = {
-  precios: 'cotizaya_precios',
-  clientes: 'cotizaya_clientes',
-  cotizaciones: 'cotizaya_cotizaciones',
-  seeded: 'cotizaya_datos_semilla',
-  ajustes: 'cotizaya_ajustes',
+  precios: 'cotivak_precios',
+  clientes: 'cotivak_clientes',
+  cotizaciones: 'cotivak_cotizaciones',
+  seeded: 'cotivak_datos_semilla',
+  ajustes: 'cotivak_ajustes',
 } as const;
 
 function leer<T>(key: string, fallback: T): T {

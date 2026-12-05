@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Tu primera cotización — CotizaYa',
+  title: 'Tu primera cotización — Cotivak',
   description: 'Elige tu oficio y arma tu primera cotización con precios iniciales.',
   robots: { index: false, follow: false },
 };

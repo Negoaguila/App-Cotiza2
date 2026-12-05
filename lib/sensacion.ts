@@ -5,7 +5,7 @@
 // navegador no ofrece vibración: ahí simplemente no ocurre nada (sin error).
 // No hay sonido a propósito: la app se usa frente al cliente y en obra.
 
-const CLAVE = 'cotizaya:sensacion';
+const CLAVE = 'cotivak:sensacion';
 
 const PATRONES = {
   toque: 8,

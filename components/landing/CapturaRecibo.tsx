@@ -1,6 +1,6 @@
 'use client';
 
-// FIRMA DE COTIZAYA para el héroe de la landing: la pantalla «Hoy» real (con datos de ejemplo)
+// FIRMA DE COTIVAK para el héroe de la landing: la pantalla «Hoy» real (con datos de ejemplo)
 // dentro de un teléfono cortado a la mitad, sobre un recibo de papel dentado, con el total en
 // cifra grande y la tarjeta «Enviada» con check. Todo lo que aparece sale de esa pantalla.
 // La parte de abajo de la captura se funde con el fondo; el teléfono flota despacio.

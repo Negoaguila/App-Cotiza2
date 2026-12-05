@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { LEGAL } from '@/lib/legal';
 
-const KEY = 'cotizaya_cookies';
+const KEY = 'cotivak_cookies';
 type Eleccion = 'aceptadas' | 'rechazadas';
 
 export function analiticaPermitida(): boolean {
@@ -28,7 +28,7 @@ export function AvisoCookies() {
   useEffect(() => {
     if (!LEGAL.analiticaActiva) return;
     const abrir = () => setVisible(true);
-    window.addEventListener('cotizaya:cookies', abrir);
+    window.addEventListener('cotivak:cookies', abrir);
     let guardada: string | null = null;
     try {
       guardada = window.localStorage.getItem(KEY);
@@ -38,7 +38,7 @@ export function AvisoCookies() {
     const t = window.setTimeout(() => setVisible(guardada === null), 0);
     return () => {
       window.clearTimeout(t);
-      window.removeEventListener('cotizaya:cookies', abrir);
+      window.removeEventListener('cotivak:cookies', abrir);
     };
   }, []);
 
@@ -80,7 +80,7 @@ export function PreferenciasCookies() {
   return (
     <>
       {' · '}
-      <button type="button" onClick={() => window.dispatchEvent(new Event('cotizaya:cookies'))} className="inline-flex min-h-11 items-center text-[16px] underline underline-offset-4">
+      <button type="button" onClick={() => window.dispatchEvent(new Event('cotivak:cookies'))} className="inline-flex min-h-11 items-center text-[16px] underline underline-offset-4">
         Preferencias de cookies
       </button>
     </>

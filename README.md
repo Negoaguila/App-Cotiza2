@@ -1,6 +1,8 @@
-# CotizaYa — plantilla de demostración local
+# Cotivak — app de cotizaciones (basada en la plantilla CotizaYa)
 
-CotizaYa permite crear, guardar y compartir cotizaciones directamente desde el navegador. Es una demostración local: no requiere cuentas, claves ni servicios externos.
+Cotivak permite crear, guardar y compartir cotizaciones directamente desde el navegador. Es una demostración local: no requiere cuentas, claves ni servicios externos.
+
+Mercado: **solo Latinoamérica** (Colombia, México, Perú, Chile, Ecuador y Argentina; lista en `PAISES` de `lib/plantilla.ts`).
 
 ## Para quién es y cuál es el momento "ajá"
 
@@ -54,7 +56,7 @@ Borra los datos del sitio de `localhost:3000` desde la información del sitio de
 ## Cobro, garantía y medición
 
 - Cobro y reembolso: todo se cobra y se reembolsa a través de **Hotmart** (suscripción mensual o anual). La garantía es de **7 días** (`GARANTIA_DIAS` en `lib/plantilla.ts`, igual a la de tu producto en Hotmart).
-- Precios de la plantilla: **US$12,99 al mes** o **US$129,90 al año** (dos meses gratis), los mismos que muestran la landing y el paywall (`PLANES` en `lib/plantilla.ts`). Prueba gratis de **7 días** en los planes pagos (`PRUEBA_DIAS`), la misma en la landing y el paywall. Precios y prueba sugeridos: confírmalos en Hotmart antes de vender.
+- Precios de la plantilla: **US$7,99 al mes** o **US$79,90 al año** (dos meses gratis), los mismos que muestran la landing y el paywall (`PLANES` en `lib/plantilla.ts`). Prueba gratis de **8 días** en los planes pagos (`PRUEBA_DIAS`), la misma en la landing y el paywall. Precios y prueba sugeridos: confírmalos en Hotmart antes de vender.
 - Cada CTA de la landing tiene un `id` estable y `data-evento="inicio-compra"`. La plantilla no carga ningún píxel: cómo conectar Meta (ViewContent e InitiateCheckout) está en `GUIA-DE-CONEXION.md`, apartado 3D.
 
 ## Qué no está conectado

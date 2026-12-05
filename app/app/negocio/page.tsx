@@ -157,7 +157,7 @@ export default function Negocio() {
     const datos: Record<string, unknown> = { exportadoEl: new Date().toISOString() };
     for (let i = 0; i < window.localStorage.length; i++) {
       const k = window.localStorage.key(i);
-      if (!k?.startsWith('cotizaya_')) continue;
+      if (!k?.startsWith('cotivak_')) continue;
       const crudo = window.localStorage.getItem(k) ?? '';
       try {
         datos[k] = JSON.parse(crudo);
@@ -178,7 +178,7 @@ export default function Negocio() {
     const claves: string[] = [];
     for (let i = 0; i < window.localStorage.length; i++) {
       const k = window.localStorage.key(i);
-      if (k?.startsWith('cotizaya_')) claves.push(k);
+      if (k?.startsWith('cotivak_')) claves.push(k);
     }
     claves.forEach((k) => window.localStorage.removeItem(k));
     router.push('/');

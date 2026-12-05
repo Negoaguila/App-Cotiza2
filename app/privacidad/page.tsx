@@ -4,7 +4,7 @@ import { LEGAL } from '@/lib/legal';
 
 export const metadata: Metadata = {
   title: `Política de Privacidad y Tratamiento de Datos — ${LEGAL.producto}`,
-  description: 'Qué datos tratamos, para qué los usamos y cómo ejercer tus derechos al usar CotizaYa.',
+  description: 'Qué datos tratamos, para qué los usamos y cómo ejercer tus derechos al usar Cotivak.',
 };
 
 const S = [
