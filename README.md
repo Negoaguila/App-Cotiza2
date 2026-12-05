@@ -2,7 +2,7 @@
 
 Cotivak permite crear, guardar y compartir cotizaciones directamente desde el navegador. Es una demostración local: no requiere cuentas, claves ni servicios externos.
 
-Mercado: **solo Latinoamérica** (Colombia, México, Perú, Chile, Ecuador y Argentina; lista en `PAISES` de `lib/plantilla.ts`).
+Mercado: **solo Latinoamérica hispanohablante**, 17 países de Argentina a Venezuela (lista e impuestos sugeridos en `PAISES` de `lib/plantilla.ts`).
 
 ## Para quién es y cuál es el momento "ajá"
 

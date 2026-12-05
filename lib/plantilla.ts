@@ -20,13 +20,26 @@ export interface PaisConfig {
   decimales: number;
 }
 
+/** Mercado: Latinoamérica hispanohablante (orden alfabético). Las tasas son SUGERIDAS (tasa general de cada país,
+ * consultada en diciembre de 2026): cada negocio la ajusta en Negocio. Verifícalas con un contador. */
 export const PAISES: PaisConfig[] = [
-  { codigo: 'CO', nombre: 'Colombia', moneda: 'COP', locale: 'es-CO', prefijoTelefono: '57', impuestoNombre: 'IVA', impuestoSugerido: 19, idiomaVoz: 'es-CO', decimales: 0 },
-  { codigo: 'MX', nombre: 'México', moneda: 'MXN', locale: 'es-MX', prefijoTelefono: '52', impuestoNombre: 'IVA', impuestoSugerido: 16, idiomaVoz: 'es-MX', decimales: 2 },
-  { codigo: 'PE', nombre: 'Perú', moneda: 'PEN', locale: 'es-PE', prefijoTelefono: '51', impuestoNombre: 'IGV', impuestoSugerido: 18, idiomaVoz: 'es-PE', decimales: 2 },
-  { codigo: 'CL', nombre: 'Chile', moneda: 'CLP', locale: 'es-CL', prefijoTelefono: '56', impuestoNombre: 'IVA', impuestoSugerido: 19, idiomaVoz: 'es-CL', decimales: 0 },
-  { codigo: 'EC', nombre: 'Ecuador', moneda: 'USD', locale: 'es-EC', prefijoTelefono: '593', impuestoNombre: 'IVA', impuestoSugerido: 15, idiomaVoz: 'es-EC', decimales: 2 },
   { codigo: 'AR', nombre: 'Argentina', moneda: 'ARS', locale: 'es-AR', prefijoTelefono: '54', impuestoNombre: 'IVA', impuestoSugerido: 21, idiomaVoz: 'es-AR', decimales: 2 },
+  { codigo: 'BO', nombre: 'Bolivia', moneda: 'BOB', locale: 'es-BO', prefijoTelefono: '591', impuestoNombre: 'IVA', impuestoSugerido: 13, idiomaVoz: 'es-BO', decimales: 2 },
+  { codigo: 'CL', nombre: 'Chile', moneda: 'CLP', locale: 'es-CL', prefijoTelefono: '56', impuestoNombre: 'IVA', impuestoSugerido: 19, idiomaVoz: 'es-CL', decimales: 0 },
+  { codigo: 'CO', nombre: 'Colombia', moneda: 'COP', locale: 'es-CO', prefijoTelefono: '57', impuestoNombre: 'IVA', impuestoSugerido: 19, idiomaVoz: 'es-CO', decimales: 0 },
+  { codigo: 'CR', nombre: 'Costa Rica', moneda: 'CRC', locale: 'es-CR', prefijoTelefono: '506', impuestoNombre: 'IVA', impuestoSugerido: 13, idiomaVoz: 'es-CR', decimales: 2 },
+  { codigo: 'EC', nombre: 'Ecuador', moneda: 'USD', locale: 'es-EC', prefijoTelefono: '593', impuestoNombre: 'IVA', impuestoSugerido: 15, idiomaVoz: 'es-EC', decimales: 2 },
+  { codigo: 'SV', nombre: 'El Salvador', moneda: 'USD', locale: 'es-SV', prefijoTelefono: '503', impuestoNombre: 'IVA', impuestoSugerido: 13, idiomaVoz: 'es-SV', decimales: 2 },
+  { codigo: 'GT', nombre: 'Guatemala', moneda: 'GTQ', locale: 'es-GT', prefijoTelefono: '502', impuestoNombre: 'IVA', impuestoSugerido: 12, idiomaVoz: 'es-GT', decimales: 2 },
+  { codigo: 'HN', nombre: 'Honduras', moneda: 'HNL', locale: 'es-HN', prefijoTelefono: '504', impuestoNombre: 'ISV', impuestoSugerido: 15, idiomaVoz: 'es-HN', decimales: 2 },
+  { codigo: 'MX', nombre: 'México', moneda: 'MXN', locale: 'es-MX', prefijoTelefono: '52', impuestoNombre: 'IVA', impuestoSugerido: 16, idiomaVoz: 'es-MX', decimales: 2 },
+  { codigo: 'NI', nombre: 'Nicaragua', moneda: 'NIO', locale: 'es-NI', prefijoTelefono: '505', impuestoNombre: 'IVA', impuestoSugerido: 15, idiomaVoz: 'es-NI', decimales: 2 },
+  { codigo: 'PA', nombre: 'Panamá', moneda: 'USD', locale: 'es-PA', prefijoTelefono: '507', impuestoNombre: 'ITBMS', impuestoSugerido: 7, idiomaVoz: 'es-PA', decimales: 2 },
+  { codigo: 'PY', nombre: 'Paraguay', moneda: 'PYG', locale: 'es-PY', prefijoTelefono: '595', impuestoNombre: 'IVA', impuestoSugerido: 10, idiomaVoz: 'es-PY', decimales: 0 },
+  { codigo: 'PE', nombre: 'Perú', moneda: 'PEN', locale: 'es-PE', prefijoTelefono: '51', impuestoNombre: 'IGV', impuestoSugerido: 18, idiomaVoz: 'es-PE', decimales: 2 },
+  { codigo: 'DO', nombre: 'República Dominicana', moneda: 'DOP', locale: 'es-DO', prefijoTelefono: '1', impuestoNombre: 'ITBIS', impuestoSugerido: 18, idiomaVoz: 'es-DO', decimales: 2 },
+  { codigo: 'UY', nombre: 'Uruguay', moneda: 'UYU', locale: 'es-UY', prefijoTelefono: '598', impuestoNombre: 'IVA', impuestoSugerido: 22, idiomaVoz: 'es-UY', decimales: 2 },
+  { codigo: 'VE', nombre: 'Venezuela', moneda: 'VES', locale: 'es-VE', prefijoTelefono: '58', impuestoNombre: 'IVA', impuestoSugerido: 16, idiomaVoz: 'es-VE', decimales: 2 },
 ];
 
 /** País por defecto de la plantilla (país piloto). */
@@ -36,15 +49,11 @@ export const DEFAULT_PAIS = 'CO';
  * El país solo define impuesto, prefijo de WhatsApp, idioma de voz y locale; no define la moneda. */
 export const MONEDA_PLANTILLA = 'USD';
 
-/** Idiomas de dictado que ofrece la pantalla Negocio. */
-/** Mercado: solo Latinoamérica (los países de PAISES). */
-export const IDIOMAS_VOZ = ['es-CO', 'es-MX', 'es-PE', 'es-CL', 'es-EC', 'es-AR'] as const;
+/** Idiomas de dictado que ofrece la pantalla Negocio: uno por país de PAISES. */
+export const IDIOMAS_VOZ = PAISES.map((p) => p.idiomaVoz);
 
 /** Nombre legible del idioma de dictado (el código técnico solo lo usa el navegador). */
-export const ETIQUETAS_IDIOMA: Record<string, string> = {
-  'es-CO': 'Español (Colombia)', 'es-MX': 'Español (México)', 'es-PE': 'Español (Perú)', 'es-CL': 'Español (Chile)',
-  'es-EC': 'Español (Ecuador)', 'es-AR': 'Español (Argentina)',
-};
+export const ETIQUETAS_IDIOMA: Record<string, string> = Object.fromEntries(PAISES.map((p) => [p.idiomaVoz, `Español (${p.nombre})`]));
 
 export const VIGENCIA_DEFAULT_DIAS = 15;
 
