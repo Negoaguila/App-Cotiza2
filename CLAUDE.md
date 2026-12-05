@@ -44,10 +44,10 @@ Lee esto antes de tocar el proyecto. Quien te escribe compró esta plantilla y q
 ## Recomendaciones técnicas y de calidad
 
 **Stack** (versiones de octubre de 2026):
-- Next 16.4.2 con Turbopack (no uses `--webpack`) y React Compiler activo (`reactCompiler: true` en `next.config.ts`). React 19.3.1.
+- Next 16.4.6 con Turbopack (no uses `--webpack`) y React Compiler activo (`reactCompiler: true` en `next.config.ts`). React 19.3.1.
 - Tailwind 4.3.3 con `@tailwindcss/postcss`. Motion 14.4.0 y Lucide 1.59.0.
 - TypeScript 6.0.3. TypeScript 7 todavía no funciona con `typescript-eslint` (lo usa `eslint-config-next`). Cuando lo soporte, pruébalo.
-- ESLint 10.13.0 con configuración plana (`eslint.config.mjs`) y `eslint-config-next` 16.4.2.
+- ESLint 10.13.0 con configuración plana (`eslint.config.mjs`) y `eslint-config-next` 16.4.6.
 - Vitest 5.0.5 (`vitest.config.mts`) y Playwright 1.64.1 (e2e en Chromium, móvil de 375×812).
 - Zod 4.6.7 y Supabase no están instalados: la app no los usa hoy. Al conectar Supabase, añade `@supabase/supabase-js@2.118.0` y `@supabase/ssr@0.12.7`.
 - Node 24 (`.nvmrc`), mínimo 22.18.0 (`engines`).
