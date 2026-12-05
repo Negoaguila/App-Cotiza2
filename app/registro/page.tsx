@@ -15,6 +15,13 @@ import { Logo } from '@/components/app/Marca';
 import { LEGAL } from '@/lib/legal';
 import { registrarEvento } from '@/lib/analitica';
 import { limpiarDatosLocales } from '@/lib/appData';
+import { OFICIOS_ONBOARDING } from '@/lib/trabajos';
+
+/** Oficio que trae el enlace de una página por oficio (?oficio=Plomero); solo se aceptan los del onboarding. */
+function oficioDeLaUrl(): string {
+  const o = new URLSearchParams(window.location.search).get('oficio') ?? '';
+  return (OFICIOS_ONBOARDING as readonly string[]).includes(o) ? o : '';
+}
 import { motion, useReducedMotion } from 'motion/react';
 
 export default function Registro() {
@@ -57,7 +64,7 @@ export default function Registro() {
       }
       // Cuenta nueva: parte limpia (también de datos: no se heredan los clientes de otra persona).
       if (guardada) limpiarDatosLocales();
-      setDemoSession({ email, oficio: '', negocio: '', onboardingCompleto: false, plan: 'gratis', cotizacionesEsteMes: 0, ejemploVisto: false, mesCupo: mesDe(new Date()), consentimiento });
+      setDemoSession({ email, oficio: oficioDeLaUrl(), negocio: '', onboardingCompleto: false, plan: 'gratis', cotizacionesEsteMes: 0, ejemploVisto: false, mesCupo: mesDe(new Date()), consentimiento });
     } catch {
       setEnviando(false);
       setError('No pudimos guardar tu cuenta en este dispositivo (almacenamiento lleno o bloqueado). Libera espacio o permite el almacenamiento del sitio e inténtalo de nuevo.');

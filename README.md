@@ -14,9 +14,11 @@ El onboarding no pide datos de los clientes: el nombre del cliente se pone al ma
 ## Qué incluye
 
 - Landing, onboarding de cuatro pantallas (oficio, tipo de trabajo, primera cotización guardada y objeciones) y paywall.
-- Hoy: por cobrar, cotizado del mes, aceptadas y "Para seguir hoy".
+- Páginas de venta por oficio para anuncios: `/electricistas`, `/plomeros` y `/pintores` (textos en `lib/oficiosVenta.ts`). El botón lleva el oficio al registro y la bienvenida lo deja marcado.
+- Capturas reales de la app en `public/capturas/`. Para rehacerlas: `npm run build`, `npx next start -p 3703` y `node scripts/capturas-landing.mjs` (no muestran correos ni teléfonos de muestra).
+- Hoy: por cobrar, cotizado del mes, aceptadas, "Tu mes en Cotivak" y "Para seguir hoy".
 - Dictado con el reconocimiento del navegador (o escribir) y un intérprete local que usa SOLO tu lista de precios; pantalla de revisión antes de crear.
-- Cotización con cantidades, impuesto simple, consecutivo COT-0001, vigencia y notas; documento con logo y color propios, listo para imprimir en una hoja.
+- Cotización con cantidades, impuesto simple, consecutivo COT-0001, vigencia y notas; documento con logo y color propios, en PDF para compartir por WhatsApp, descargar o imprimir.
 - Estados enviada/aceptada/cobrada con fecha; seguimiento por WhatsApp en tres tonos (lo envía la persona).
 - Clientes con totales, lista de precios editable con búsqueda y deshacer, perfil del negocio con vista previa.
 - País, moneda y prefijo de WhatsApp configurables.

@@ -80,7 +80,10 @@ export default function Onboarding() {
   const [errorGuardar, setErrorGuardar] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!getDemoSession()?.email) router.replace('/registro');
+    const sesion = getDemoSession();
+    if (!sesion?.email) router.replace('/registro');
+    // Llegó desde la página de su oficio (/plomeros…): queda marcado; un toque lo confirma o elige otro.
+    else if ((OFICIOS_ONBOARDING as readonly string[]).includes(sesion.oficio)) setOficio(sesion.oficio);
   }, [router]);
 
   // Medición local del embudo (no envía nada si no hay analítica activa): qué paso se alcanza y cuál se abandona.
@@ -251,6 +254,7 @@ export default function Onboarding() {
                     whileTap={reduce ? undefined : TAP}
                     type="button"
                     onClick={() => elegirOficio(nombre)}
+                    aria-pressed={oficio === nombre}
                     style={cutCorner}
                     className={`flex h-24 items-stretch justify-between gap-3 overflow-hidden border-l-[3px] pl-0 pr-4 text-[18px] font-semibold transition-colors [touch-action:manipulation] ${
                       oficio === nombre

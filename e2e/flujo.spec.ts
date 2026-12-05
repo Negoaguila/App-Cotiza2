@@ -221,3 +221,19 @@ for (const modo of ['light', 'dark'] as const) {
     }
   });
 }
+
+test('la página de plomeros habla de plomería y deja el oficio marcado al empezar', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/plomeros');
+  await expect(page.getByText('Para plomeros que cotizan en la obra')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Cotiza el arreglo');
+  await page.locator('#cta-hero').click();
+  await expect(page).toHaveURL(/\/registro\?plan=anual&oficio=Plomero/);
+  await page.getByLabel('Tu correo').fill('plomero@ejemplo.test');
+  await page.getByLabel(/Acepto los/).check();
+  await page.getByLabel(/Autorizo el tratamiento/).check();
+  await page.getByRole('button', { name: 'Crear mi cuenta gratis' }).click();
+  await expect(page).toHaveURL(/\/onboarding/);
+  await expect(page.getByRole('button', { name: 'Plomero', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Electricista', exact: true })).toHaveAttribute('aria-pressed', 'false');
+});
