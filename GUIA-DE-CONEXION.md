@@ -24,7 +24,7 @@ Mientras `supabase` o `hotmart` estén en `false`, `npm run verificar` falla y l
 | Correo de contacto que sale en cada cotización | Negocio → «Correo de contacto». Viene con `correo@correo.com` de muestra (`lib/plantilla.ts` → `CORREO_DE_MUESTRA`, usado en `ajustesDePais`) y sale en cada cotización hasta que lo cambies. Escribe uno que leas antes de mandar la primera cotización |
 | Oficios, tipos de trabajo y precios iniciales del onboarding | `lib/trabajos.ts`, `lib/appData.ts` (`crearPrimeraCotizacion`, `sembrarDatosSiHaceFalta`), `app/onboarding/page.tsx` |
 | Vocabulario del dictado (sinónimos, acciones) | `lib/parte-de-voz.ts` (`SINONIMOS`, `ACCIONES`) + pruebas en `lib/__tests__/` |
-| Copy de la landing, paywall y precios | `app/page.tsx`, `app/paywall/page.tsx` |
+| Copy de la landing, paywall y precios | `components/landing/PaginaVenta.tsx`, `lib/oficiosVenta.ts` (páginas por oficio), `app/paywall/page.tsx` |
 | Capturas de la landing | `public/capturas/` (retómalas con tu marca y tus datos) |
 | Páginas legales (privacidad, términos, reembolsos) | `app/privacidad`, `app/terminos`, `app/reembolsos`, `app/aviso-ia` — revísalas con un abogado |
 
@@ -104,9 +104,9 @@ Cuando la prueba pase, pon `supabase: true` y `hotmart: true` en `lib/plantilla.
 ## 3D. Cobro, garantía y píxel de Meta (tráfico de pago)
 - **Cobro y reembolso:** todo se cobra y se reembolsa a través de Hotmart; la app no toca el dinero ni pide tu tarjeta. La garantía es de **7 días** (`GARANTIA_DIAS` en `lib/plantilla.ts`, igual a la de tu producto en Hotmart). Cada mención de garantía dice «Garantía de 7 días». La solicitud dentro de esos días se hace desde tu compra en Hotmart; `/reembolsos` lo explica así y no define otro proceso.
 - **Frases según el modelo de cobro:** la plantilla vende **suscripción** mensual y anual en Hotmart. No escribas «pago único» ni «cancelas cuando quieras» hasta que lo confirmes: la cancelación se confirma con `cancelacionConfirmada` (apartado 3, punto 4). La prueba de 8 días (`PRUEBA_DIAS`, punto 7) ya aparece en la landing y en el paywall: confírmala en Hotmart antes de vender. Los precios y la prueba de la oferta visible no se marcan como ejemplo.
-- **Medición sin scripts de terceros:** la landing no carga ningún script externo. Cada CTA tiene un `id` estable y `data-evento="inicio-compra"`: `cta-hero`, `cta-producto`, `cta-plan-anual`, `cta-plan-mensual`, `cta-final-boton` y `cta-sticky` (`app/page.tsx`).
+- **Medición sin scripts de terceros:** la landing no carga ningún script externo. Cada CTA tiene un `id` estable y `data-evento="inicio-compra"`: `cta-hero`, `cta-producto`, `cta-plan-anual`, `cta-plan-mensual`, `cta-final-boton` y `cta-sticky` (`components/landing/PaginaVenta.tsx`, igual en `/` y en `/electricistas`, `/plomeros` y `/pintores`).
 - **Conectar el píxel de Meta (cuando lo decidas):** instálalo tú, con tu código de Meta, y dispara dos eventos:
-  - `ViewContent` al cargar la portada (`/`).
+  - `ViewContent` al cargar la portada (`/`) y las páginas por oficio (`/electricistas`, `/plomeros`, `/pintores`).
   - `InitiateCheckout` al hacer clic en un CTA: `document.addEventListener('click', (e) => { if (e.target.closest('[data-evento="inicio-compra"]')) fbq('track', 'InitiateCheckout'); });`
   Antes, pon `NEXT_PUBLIC_ANALITICA_ACTIVA=1` (así aparece el aviso de preferencias de `components/legal/AvisoCookies.tsx`), añade el origen del píxel a la Content-Security-Policy de `next.config.ts` y revisa `/cookies` y `/privacidad`.
 
