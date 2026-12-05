@@ -16,7 +16,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { X, ShieldCheck } from 'lucide-react';
 import { CheckCustom } from '@/components/landing/ui';
 import { AlContinuar } from '@/components/legal/AlContinuar';
-import { CHECKOUT, CUPO_GRATIS, GARANTIA_DIAS, PLANES, PRUEBA_DIAS, USD, pagoNoDisponible } from '@/lib/plantilla';
+import { AHORRO_ANUAL, CHECKOUT, CUPO_GRATIS, GARANTIA_DIAS, MENSUAL_POR_ANO, PLANES, PRUEBA_DIAS, USD, pagoNoDisponible } from '@/lib/plantilla';
 import { registrarEvento } from '@/lib/analitica';
 import { esPlanVisto, getDemoSession, getOrigen, getPlanVisto, setDemoSession, type DemoSession } from '@/lib/demoSession';
 
@@ -222,7 +222,11 @@ function PaywallContenido() {
                 <span className="text-[28px] font-bold tabular-nums [font-family:var(--font-display)]">{precioAnual}</span>
                 <span className="text-[16px] text-[var(--text-secondary)]">/mes</span>
               </p>
-              <p className="mt-1 text-[16px] font-semibold text-[var(--accent-text)]">{PLANES.anual.mesesGratis} meses gratis · un cobro de {USD(PLANES.anual.ano)} al año</p>
+              <p className="mt-1 text-[16px] font-semibold text-[var(--accent-text)]">{PLANES.anual.mesesGratis} meses gratis: ahorras {USD(AHORRO_ANUAL)}</p>
+              <p className="mt-1 text-[16px] leading-snug text-[var(--text-secondary)]">
+                Un pago de <b className="text-[var(--text-primary)]">{USD(PLANES.anual.ano)}</b> al año{' '}
+                <span className="whitespace-nowrap">(mes a mes: <s className="tabular-nums">{USD(MENSUAL_POR_ANO)}</s>)</span>
+              </p>
             </div>
             {planElegido === 'anual' && <CheckCustom />}
           </motion.button>
@@ -247,16 +251,22 @@ function PaywallContenido() {
               <span className="text-[28px] font-bold tabular-nums [font-family:var(--font-display)]">{precioMensual}</span>
               <span className="text-[16px] text-[var(--text-secondary)]">/mes</span>
             </p>
+            <p className="mt-1 text-[16px] leading-snug text-[var(--text-secondary)]">Pagas mes a mes. En un año suma {USD(MENSUAL_POR_ANO)}.</p>
           </div>
           {planElegido === 'mensual' && <CheckCustom />}
         </motion.button>
 
         <motion.p variants={item} className="mt-3 text-center text-[16px] leading-snug text-[var(--text-secondary)]">
-          Menos de <b className="text-[var(--text-primary)]">{USD(PLANES.mensual.diaTope)} al día</b>. Elige el plan que se ajuste a tu volumen de trabajo.
+          Menos de <b className="text-[var(--text-primary)]">{USD(PLANES.mensual.diaTope)} al día</b>: un solo trabajo que ganes paga el mes.
         </motion.p>
         {PRUEBA_DIAS > 0 && (
           <motion.p variants={item} className="mt-1 text-center text-[16px] font-semibold text-[var(--accent-text)]">
             Prueba gratis de {PRUEBA_DIAS} días
+          </motion.p>
+        )}
+        {PRUEBA_DIAS > 0 && (
+          <motion.p variants={item} className="mt-1 text-center text-[16px] leading-snug text-[var(--text-secondary)]">
+            Hotmart pide tu tarjeta y el primer cobro llega al terminar los {PRUEBA_DIAS} días.
           </motion.p>
         )}
 
@@ -296,7 +306,7 @@ function PaywallContenido() {
         {!PAGO_NO_DISPONIBLE && (
           <motion.p variants={item} className="mt-2 flex items-center justify-center gap-1.5 text-center text-[16px] text-[var(--text-secondary)]">
             <ShieldCheck size={13} color="var(--accent)" aria-hidden="true" />
-<span className="font-semibold text-[var(--text-primary)]">Garantía de {GARANTIA_DIAS} días</span>
+            <span><span className="font-semibold text-[var(--text-primary)]">Garantía de {GARANTIA_DIAS} días</span> · pago seguro con Hotmart</span>
           </motion.p>
         )}
           {SIN_ENLACE && !PAGO_NO_DISPONIBLE && (

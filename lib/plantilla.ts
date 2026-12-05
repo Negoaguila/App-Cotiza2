@@ -94,6 +94,46 @@ export const PLANES = {
   mensual: { mes: 7.99, diaTope: 0.3 },
 } as const;
 
+/** Lo que costaría un año pagando el plan mensual (12 × mensual): la referencia honesta del ahorro anual. */
+export const MENSUAL_POR_ANO = Math.round(PLANES.mensual.mes * 12 * 100) / 100;
+/** Cuánto ahorra quien paga el año de una vez frente a pagar 12 meses (= los meses gratis). */
+export const AHORRO_ANUAL = Math.round((MENSUAL_POR_ANO - PLANES.anual.ano) * 100) / 100;
+
+/** Zonas horarias de cada país de PAISES (IANA). Sirve para proponer el país al empezar; la persona lo confirma. */
+const ZONAS_PAIS: Record<string, string[]> = {
+  AR: ['America/Argentina/', 'America/Buenos_Aires', 'America/Cordoba', 'America/Mendoza'],
+  BO: ['America/La_Paz'],
+  CL: ['America/Santiago', 'America/Punta_Arenas', 'Pacific/Easter'],
+  CO: ['America/Bogota'],
+  CR: ['America/Costa_Rica'],
+  EC: ['America/Guayaquil', 'Pacific/Galapagos'],
+  SV: ['America/El_Salvador'],
+  GT: ['America/Guatemala'],
+  HN: ['America/Tegucigalpa'],
+  MX: ['America/Mexico_City', 'America/Cancun', 'America/Merida', 'America/Monterrey', 'America/Matamoros', 'America/Chihuahua',
+    'America/Ciudad_Juarez', 'America/Ojinaga', 'America/Mazatlan', 'America/Bahia_Banderas', 'America/Hermosillo', 'America/Tijuana'],
+  NI: ['America/Managua'],
+  PA: ['America/Panama'],
+  PY: ['America/Asuncion'],
+  PE: ['America/Lima'],
+  DO: ['America/Santo_Domingo'],
+  UY: ['America/Montevideo'],
+  VE: ['America/Caracas'],
+};
+
+/** Propone el país del negocio con la zona horaria del teléfono y, si no alcanza, con la región del idioma
+ * (es-MX → MX). Si ninguno es de PAISES, DEFAULT_PAIS. No sale nada del dispositivo. */
+export function paisDetectado(zonaHoraria?: string, idioma?: string): string {
+  if (zonaHoraria) {
+    for (const [codigo, zonas] of Object.entries(ZONAS_PAIS)) {
+      if (zonas.some((z) => (z.endsWith('/') ? zonaHoraria.startsWith(z) : zonaHoraria === z))) return codigo;
+    }
+  }
+  const region = idioma?.split('-')[1]?.toUpperCase();
+  if (region && PAISES.some((p) => p.codigo === region)) return region;
+  return DEFAULT_PAIS;
+}
+
 /** "US$12,99" o "US$129,90": formato fijo de los precios de venta (no depende del navegador). Siempre dos decimales. */
 export function USD(n: number): string {
   // El margen de 1e-6 evita que 10,825 (129,90 / 12) se redondee a la baja por el error binario de coma flotante.

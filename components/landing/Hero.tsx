@@ -19,6 +19,8 @@ export interface HeroProps {
   logo?: ReactNode;
   loginHref?: string;
   loginLabel?: string;
+  /** Para quién es, encima del H1 (p. ej. "Para electricistas, plomeros…"): quien llega de un anuncio se reconoce al instante. */
+  paraQuien?: string;
   /** Copy marcado — máx 8-10 palabras, 1-3 en [acento]. */
   h1Marked: string;
   /** Copy MARCADO — máx 14 palabras (52): el kit trunca y avisa si excede. */
@@ -45,6 +47,7 @@ export function Hero({
   logo,
   loginHref,
   loginLabel = 'Entrar',
+  paraQuien,
   h1Marked,
   subtitleMarked,
   ctaLabel,
@@ -105,6 +108,9 @@ export function Hero({
           className="mx-auto grid w-full max-w-[1140px] grid-cols-1 items-center pt-10 text-center md:grid-cols-[minmax(0,1fr)_300px] md:gap-x-10 md:pt-16 md:text-left lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-x-16"
         >
           <div className="flex flex-col items-center md:items-start">
+            {paraQuien && (
+              <p className="mb-3 text-balance text-[16px] font-semibold leading-snug text-[var(--accent-text)]">{paraQuien}</p>
+            )}
             {/* H1: bold completo por defecto; el acento lo pone el [acento] del copy. Fluido: 36 px a 320 px, 48 px desde 1024 px. */}
             <h1 className="text-balance text-[clamp(2.25rem,1.6rem+2.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.01em] text-[var(--text-primary)] [font-family:var(--font-display)]">
               <MarkedCopy text={h1Marked} />

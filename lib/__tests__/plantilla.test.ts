@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CORREO_DE_MUESTRA, GARANTIA_DIAS, PAISES, PLANES, PRUEBA_DIAS, USD, ajustesDePais, correoDeNegocio, formatearMoneda, pagoNoDisponible, parsearMonto } from '../plantilla';
+import { AHORRO_ANUAL, CORREO_DE_MUESTRA, GARANTIA_DIAS, MENSUAL_POR_ANO, PAISES, PLANES, PRUEBA_DIAS, paisDetectado, USD, ajustesDePais, correoDeNegocio, formatearMoneda, pagoNoDisponible, parsearMonto } from '../plantilla';
 import { normalizarCupo, type DemoSession } from '../demoSession';
 
 describe('USD()', () => {
@@ -77,5 +77,34 @@ describe('sesión: cupo', () => {
     const r = normalizarCupo(s, new Date(2026, 9, 1));
     expect(r.plan).toBe('anual');
     expect(r.cotizacionesEsteMes).toBe(0);
+  });
+});
+
+describe('ahorro del plan anual', () => {
+  it('12 mensualidades cuestan US$95,88 y el anual ahorra US$15,98 (los 2 meses gratis)', () => {
+    expect(USD(MENSUAL_POR_ANO)).toBe('US$95,88');
+    expect(USD(AHORRO_ANUAL)).toBe('US$15,98');
+    expect(AHORRO_ANUAL).toBeCloseTo(PLANES.mensual.mes * PLANES.anual.mesesGratis, 10);
+  });
+});
+
+describe('paisDetectado()', () => {
+  it('reconoce el país por la zona horaria', () => {
+    expect(paisDetectado('America/Mexico_City')).toBe('MX');
+    expect(paisDetectado('America/Tijuana')).toBe('MX');
+    expect(paisDetectado('America/Argentina/Buenos_Aires')).toBe('AR');
+    expect(paisDetectado('America/La_Paz')).toBe('BO');
+    expect(paisDetectado('America/Santo_Domingo')).toBe('DO');
+  });
+  it('si la zona no es de Latinoamérica, usa la región del idioma', () => {
+    expect(paisDetectado('Europe/Madrid', 'es-PE')).toBe('PE');
+    expect(paisDetectado(undefined, 'es-uy')).toBe('UY');
+  });
+  it('sin pistas válidas, vuelve al país por defecto', () => {
+    expect(paisDetectado('Europe/Madrid', 'es-ES')).toBe('CO');
+    expect(paisDetectado()).toBe('CO');
+  });
+  it('cada país de PAISES se reconoce por la región de su idioma', () => {
+    for (const p of PAISES) expect(paisDetectado(undefined, `es-${p.codigo}`), p.codigo).toBe(p.codigo);
   });
 });

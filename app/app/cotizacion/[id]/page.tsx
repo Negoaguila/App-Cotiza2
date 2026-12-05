@@ -2,14 +2,14 @@
 
 // Detalle de cotización: el documento que recibe el cliente (DocumentoCotizacion,
 // idéntico en pantalla y al imprimir), el estado con marca de fecha, el
-// seguimiento y las acciones de compartir. "Descargar PDF" usa la impresión
-// nativa del navegador ("Guardar como PDF"): sin backend y funciona hoy.
-// "Compartir"/"Seguimiento" abren WhatsApp con el texto preparado: la persona
-// lo envía ella misma; la plantilla no envía nada por su cuenta.
+// seguimiento y las acciones de compartir. "Compartir por WhatsApp" manda el PDF
+// (creado en el teléfono, lib/pdfCotizacion.ts) con el menú de compartir del sistema;
+// si el navegador no puede compartir archivos, lo descarga y abre WhatsApp con el resumen.
+// La persona elige el chat y lo envía ella misma; la plantilla no envía nada por su cuenta.
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { CheckCircle2, ChevronLeft, Download, MessageCircle, Share2 } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, Download, MessageCircle, Printer, Share2 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { getDemoSession, type DemoSession } from '@/lib/demoSession';
 import { actualizarEstadoCotizacion, asignarClienteCotizacion, CLIENTE_POR_DEFINIR, eliminarCotizacion, restaurarCotizacion, getCliente, getCotizacion, registrarSeguimiento, type Cotizacion } from '@/lib/appData';
@@ -22,6 +22,7 @@ import { haptico } from '@/lib/sensacion';
 import { RESORTE } from '@/lib/movimiento';
 import { Celebracion, Entrada, MensajeError, Skeleton } from '@/components/app/Ui';
 import { TarjetaParaCompartir } from '@/components/app/TarjetaParaCompartir';
+import { crearPdfCotizacion, nombreArchivoPdf } from '@/lib/pdfCotizacion';
 
 const cutCorner = { clipPath: 'polygon(0 0, 100% 0, 100% 100%, 18px 100%, 0 calc(100% - 18px))' } as const;
 
@@ -45,6 +46,11 @@ export default function DetalleCotizacion() {
   const [tono, setTono] = useState<TonoSeguimiento>('cordial');
   const [textoSeguimiento, setTextoSeguimiento] = useState<string | null>(null);
   const [nombreCliente, setNombreCliente] = useState('');
+  // El PDF se prepara apenas la cotización está lista: así "Compartir" abre el menú al instante
+  // (iPhone solo deja compartir si se llama justo al tocar, sin esperas de por medio).
+  const [pdf, setPdf] = useState<File | null>(null);
+  const [preparandoPdf, setPreparandoPdf] = useState(false);
+  const [avisoCompartir, setAvisoCompartir] = useState('');
 
   useEffect(() => {
     const s = getDemoSession();
@@ -60,6 +66,32 @@ export default function DetalleCotizacion() {
     }, 0);
     return () => window.clearTimeout(t);
   }, [router, params.id]);
+
+  useEffect(() => {
+    if (!cotizacion || !session || cotizacion.clienteNombre === CLIENTE_POR_DEFINIR) {
+      setPdf(null);
+      return;
+    }
+    let vigente = true;
+    const negocioPdf = session.negocio || 'tu negocio';
+    crearPdfCotizacion({
+      cotizacion,
+      negocio: negocioPdf,
+      oficio: session.oficio,
+      correo: correoDeNegocio(ajustes),
+      clienteTelefono: telefonoCliente,
+      ajustes,
+    })
+      .then((blob) => {
+        if (vigente) setPdf(new File([blob], nombreArchivoPdf(cotizacion.numero, negocioPdf), { type: 'application/pdf' }));
+      })
+      .catch(() => {
+        if (vigente) setPdf(null);
+      });
+    return () => {
+      vigente = false;
+    };
+  }, [cotizacion, session, ajustes, telefonoCliente]);
 
   useEffect(() => {
     if (cotizacion && window.location.hash === '#seguimiento') {
@@ -186,6 +218,58 @@ export default function DetalleCotizacion() {
     window.open(enlaceWhatsApp(telefono, mensajeWa, ajustes.prefijoTelefono), '_blank', 'noopener,noreferrer');
   }
 
+  function descargarArchivo(archivo: File) {
+    const url = URL.createObjectURL(archivo);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = archivo.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  }
+
+  async function obtenerPdf(): Promise<File | null> {
+    if (pdf) return pdf;
+    if (!cotizacion || !session) return null;
+    setPreparandoPdf(true);
+    try {
+      const negocioPdf = session.negocio || 'tu negocio';
+      const blob = await crearPdfCotizacion({ cotizacion, negocio: negocioPdf, oficio: session.oficio, correo: correoDeNegocio(ajustes), clienteTelefono: telefonoCliente, ajustes });
+      const archivo = new File([blob], nombreArchivoPdf(cotizacion.numero, negocioPdf), { type: 'application/pdf' });
+      setPdf(archivo);
+      return archivo;
+    } catch {
+      return null;
+    } finally {
+      setPreparandoPdf(false);
+    }
+  }
+
+  // Comparte el PDF con el menú del teléfono (WhatsApp aparece ahí). Sin esa opción (computador),
+  // descarga el PDF y abre WhatsApp con el resumen para adjuntarlo.
+  async function compartirPdf(mensajeWa: string, resumen: string) {
+    const archivo = await obtenerPdf();
+    if (!archivo) {
+      setAvisoCompartir('No pudimos crear el PDF en este teléfono. Envía el resumen en texto o usa Imprimir.');
+      haptico('error');
+      return;
+    }
+    if (typeof navigator.share === 'function' && navigator.canShare?.({ files: [archivo] })) {
+      try {
+        await navigator.share({ files: [archivo], title: archivo.name, text: resumen });
+        haptico('ok');
+        setAvisoCompartir('PDF listo para tu cliente. Si lo enviaste, ya está en su chat.');
+        return;
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') return; // la persona cerró el menú
+      }
+    }
+    descargarArchivo(archivo);
+    abrirWhatsApp(mensajeWa);
+    setAvisoCompartir(`Descargamos ${archivo.name}. Adjúntalo en el chat de WhatsApp que se abrió.`);
+  }
+
   function anotarSeguimiento() {
     const id = cotizacion?.id;
     if (!id) return;
@@ -252,25 +336,55 @@ export default function DetalleCotizacion() {
           <Entrada i={0} className="mt-4 flex flex-col gap-3 print:hidden">
             <button
               type="button"
-              disabled={porDefinir}
-              onClick={() => abrirWhatsApp(mensaje)}
+              disabled={porDefinir || preparandoPdf}
+              onClick={() => compartirPdf(mensaje, `Cotización ${cotizacion.numero} de ${negocio} · Total ${dinero(cotizacion.total)}`)}
               className="flex h-14 items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[var(--accent)] text-[16px] font-semibold text-[var(--on-accent)] shadow-[0_8px_30px_color-mix(in_oklab,var(--accent)_25%,transparent)] [touch-action:manipulation] disabled:opacity-50"
             >
               <Share2 size={18} aria-hidden="true" />
-              Compartir por WhatsApp
+              {preparandoPdf ? 'Preparando el PDF…' : 'Compartir por WhatsApp'}
             </button>
             <p className="-mt-1 text-center text-[16px] leading-snug text-[var(--text-secondary)]">
-              WhatsApp lleva el resumen en texto. Para enviar el PDF, descárgalo y adjúntalo.
+              Va el PDF con tu marca. En el menú, elige WhatsApp y a tu cliente.
             </p>
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                disabled={porDefinir || preparandoPdf}
+                onClick={async () => {
+                  const archivo = await obtenerPdf();
+                  if (archivo) descargarArchivo(archivo);
+                  else setAvisoCompartir('No pudimos crear el PDF en este teléfono. Usa Imprimir.');
+                }}
+                className="flex h-12 items-center justify-center gap-2 rounded-[var(--radius-button)] border-2 border-[color-mix(in_oklab,var(--text-primary)_35%,transparent)] text-[16px] font-semibold [touch-action:manipulation] disabled:opacity-50"
+              >
+                <Download size={16} aria-hidden="true" />
+                Descargar PDF
+              </button>
+              <button
+                type="button"
+                disabled={porDefinir}
+                onClick={() => window.print()}
+                className="flex h-12 items-center justify-center gap-2 rounded-[var(--radius-button)] border-2 border-[color-mix(in_oklab,var(--text-primary)_35%,transparent)] text-[16px] font-semibold [touch-action:manipulation] disabled:opacity-50"
+              >
+                <Printer size={16} aria-hidden="true" />
+                Imprimir
+              </button>
+            </div>
             <button
               type="button"
               disabled={porDefinir}
-              onClick={() => window.print()}
-              className="flex h-12 items-center justify-center gap-2 rounded-[var(--radius-button)] border-2 border-[color-mix(in_oklab,var(--text-primary)_35%,transparent)] text-[16px] font-semibold [touch-action:manipulation] disabled:opacity-50"
+              onClick={() => abrirWhatsApp(mensaje)}
+              className="flex min-h-11 items-center justify-center gap-2 text-[16px] font-semibold text-[var(--accent-text)] underline underline-offset-4 [touch-action:manipulation] disabled:opacity-50"
             >
-              <Download size={16} aria-hidden="true" />
-              Descargar PDF
+              <MessageCircle size={16} aria-hidden="true" />
+              Enviar solo el resumen en texto
             </button>
+            {avisoCompartir && (
+              <p role="status" className="flex items-start gap-2 text-[16px] leading-snug text-[var(--text-secondary)]">
+                <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
+                {avisoCompartir}
+              </p>
+            )}
             <TarjetaParaCompartir negocio={session.negocio} oficio={session.oficio} logo={ajustes.logo} colorMarca={ajustes.colorMarca} />
             <button type="button" onClick={borrarCotizacion} className="flex h-11 items-center justify-center gap-2 text-[16px] font-medium text-[var(--text-secondary)] underline underline-offset-4 [touch-action:manipulation]">
               Borrar esta cotización

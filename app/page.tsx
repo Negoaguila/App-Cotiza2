@@ -20,7 +20,7 @@ import { CtaFinal } from '@/components/landing/CtaFinal';
 import { FooterLegal } from '@/components/landing/FooterLegal';
 import { StickyCtaMobile } from '@/components/landing/ui';
 import { LEGAL, correoPublico } from '@/lib/legal';
-import { CUPO_GRATIS, GARANTIA_DIAS, NOMBRE_APP, PLANES, PRUEBA_DIAS, USD, formatearMoneda } from '@/lib/plantilla';
+import { AHORRO_ANUAL, CUPO_GRATIS, GARANTIA_DIAS, MENSUAL_POR_ANO, NOMBRE_APP, PLANES, PRUEBA_DIAS, USD, formatearMoneda } from '@/lib/plantilla';
 import { tiposDeOficio } from '@/lib/trabajos';
 import { esPlanVisto, getPlanVisto, recordarOrigenDeLaUrl, setPlanVisto, type PlanVisto } from '@/lib/demoSession';
 
@@ -61,6 +61,7 @@ export default function LandingCotivak() {
       <Hero
         appName={NOMBRE_APP}
         loginHref={`/entrar?plan=${plan}`}
+        paraQuien="Para electricistas, plomeros, pintores y negocios de servicios"
         h1Marked="Cotiza el trabajo [acento]antes de irte.[/acento]"
         subtitleMarked="Dicta el trabajo: la app arma tu cotización con [b]tus precios.[/b] Tú revisas."
         ctaLabel={CTA_LABEL}
@@ -70,7 +71,7 @@ export default function LandingCotivak() {
           <ul className="flex flex-wrap justify-center gap-1.5 md:justify-start">
             {[
               { icon: Gift, texto: `${CUPO_GRATIS} gratis` },
-              { icon: CreditCard, texto: 'Sin tarjeta' },
+              { icon: CreditCard, texto: 'Plan gratis sin tarjeta' },
               // La garantía se configura en Hotmart; la cifra sale de GARANTIA_DIAS (lib/plantilla.ts).
               { icon: ShieldCheck, texto: `Garantía de ${GARANTIA_DIAS} días` },
             ].map(({ icon: Icono, texto }) => (
@@ -147,8 +148,8 @@ export default function LandingCotivak() {
             nombre: 'Anual',
             badge: 'MÁS AHORRO',
             precioMes: USD(PLANES.anual.mes),
-            totalAnual: `Se cobra ${USD(PLANES.anual.ano)}/año`,
-            ahorro: `${PLANES.anual.mesesGratis} meses gratis`,
+            totalAnual: `Un solo pago de ${USD(PLANES.anual.ano)} al año. Mes a mes serían ${USD(MENSUAL_POR_ANO)}.`,
+            ahorro: `${PLANES.anual.mesesGratis} meses gratis: ahorras ${USD(AHORRO_ANUAL)}`,
             ctaLabel: 'Empezar con el plan anual',
             ctaHref: '/registro?plan=anual',
             ctaId: 'cta-plan-anual',
@@ -199,6 +200,10 @@ export default function LandingCotivak() {
             respuestaMarked: `Pides la devolución dentro de los primeros ${GARANTIA_DIAS} días desde tu primer pago, desde tu compra en Hotmart. [b]No necesitas dar motivo.[/b]`,
           },
           {
+            pregunta: `¿La prueba de ${PRUEBA_DIAS} días pide tarjeta?`,
+            respuestaMarked: `Sí: los planes pagos se activan en Hotmart, que pide tu tarjeta, y el primer cobro llega al terminar los ${PRUEBA_DIAS} días. [b]Si solo quieres probar, el plan gratis no pide tarjeta.[/b]`,
+          },
+          {
             pregunta: '¿Dónde quedan mis clientes y mis cotizaciones?',
             respuestaMarked: 'En el navegador de este teléfono o computador, y puedes descargarlos desde Negocio. [b]Los pagos los procesa Hotmart; la app no pide tu tarjeta.[/b]',
           },
@@ -215,8 +220,8 @@ export default function LandingCotivak() {
             respuestaMarked: 'Escribes lo mismo en un recuadro y se arma igual. [b]El dictado depende de tu navegador.[/b]',
           },
           {
-            pregunta: '¿Reemplaza la factura electrónica de la DIAN?',
-            respuestaMarked: 'No. Arma cotizaciones y cuentas de cobro, [b]no facturas electrónicas oficiales[/b].',
+            pregunta: '¿Reemplaza la factura electrónica de mi país?',
+            respuestaMarked: 'No. Arma cotizaciones y cuentas de cobro, [b]no facturas electrónicas oficiales[/b] (SAT, SUNAT, DIAN, SII…). Cuando el cliente acepta, facturas como siempre.',
           },
         ]}
       />
@@ -224,11 +229,11 @@ export default function LandingCotivak() {
       {/* 9. CTA FINAL — future pacing en presente */}
       <CtaFinal
         h2Marked="Cotiza [acento]antes de irte[/acento]"
-        futurePacingMarked="Dicta o escribe el trabajo, revisa y comparte el PDF con tu marca."
+        futurePacingMarked="Dicta o escribe el trabajo, revisa y manda el PDF con tu marca por WhatsApp."
         ctaLabel={CTA_LABEL}
         ctaId="cta-final-boton"
         ctaHref={CTA_HREF}
-        recap={`${CUPO_GRATIS} cotizaciones gratis al mes · Sin tarjeta · Garantía de ${GARANTIA_DIAS} días`}
+        recap={`${CUPO_GRATIS} cotizaciones gratis al mes, sin tarjeta · Garantía de ${GARANTIA_DIAS} días`}
       />
 
       {/* 10. FOOTER LEGAL */}

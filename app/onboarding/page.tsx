@@ -17,9 +17,9 @@ import { Ilustracion, tipoDeOficio } from '@/components/app/Ilustraciones';
 import { Logo } from '@/components/app/Marca';
 import { AlContinuar } from '@/components/legal/AlContinuar';
 import { registrarEvento } from '@/lib/analitica';
-import { crearPrimeraCotizacion, type Cotizacion } from '@/lib/appData';
+import { crearPrimeraCotizacion, guardarAjustes, tieneAjustesGuardados, type Cotizacion } from '@/lib/appData';
 import { calcularTotales } from '@/lib/calculos';
-import { CUPO_GRATIS, GARANTIA_DIAS, formatearMoneda, type Ajustes } from '@/lib/plantilla';
+import { CUPO_GRATIS, GARANTIA_DIAS, PAISES, camposDePais, formatearMoneda, paisDetectado, type Ajustes } from '@/lib/plantilla';
 import { OFICIOS_ONBOARDING, tipoDeTrabajo, tiposDeOficio } from '@/lib/trabajos';
 import { useAjustes } from '@/lib/useAjustes';
 import { useCountUp } from '@/lib/useCountUp';
@@ -56,7 +56,19 @@ function CifraTotal({ valor, ajustes }: { valor: number; ajustes: Pick<Ajustes, 
 export default function Onboarding() {
   const router = useRouter();
   const reduce = useReducedMotion();
-  const ajustes = useAjustes();
+  const ajustesBase = useAjustes();
+  // El país define impuesto, prefijo de WhatsApp y acento del dictado. La primera vez se propone con la zona
+  // horaria del teléfono (nada sale del dispositivo) y la persona lo confirma o lo cambia aquí mismo.
+  const [ajustesPais, setAjustesPais] = useState<Ajustes | null>(null);
+  const ajustes = ajustesPais ?? ajustesBase;
+  useEffect(() => {
+    if (tieneAjustesGuardados()) return;
+    const zona = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    setAjustesPais(guardarAjustes(camposDePais(paisDetectado(zona, navigator.language))));
+  }, []);
+  function cambiarPais(codigo: string) {
+    setAjustesPais(guardarAjustes(camposDePais(codigo)));
+  }
   const [paso, setPaso] = useState(0);
   const [oficio, setOficio] = useState<string | null>(null);
   const [oficioOtro, setOficioOtro] = useState('');
@@ -205,6 +217,26 @@ export default function Onboarding() {
               <p className="mt-3 text-[16px] leading-snug text-[var(--text-secondary)]">
                 Elige tu oficio. Verás un ejemplo de cotización y podrás ajustar sus precios.
               </p>
+
+              <div className="mt-6">
+                <label htmlFor="pais-onboarding" className="text-[16px] font-bold uppercase tracking-[0.06em] text-[var(--text-secondary)]">
+                  Tu país
+                </label>
+                <select
+                  id="pais-onboarding"
+                  value={ajustes.pais}
+                  onChange={(e) => cambiarPais(e.target.value)}
+                  aria-describedby="pais-ayuda"
+                  className="mt-2 h-12 w-full rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--text-tertiary)_35%,transparent)] bg-[var(--surface)] px-4 text-[16px] font-semibold outline-none focus-visible:border-[var(--accent)]"
+                >
+                  {PAISES.map((p) => (
+                    <option key={p.codigo} value={p.codigo}>{p.nombre}</option>
+                  ))}
+                </select>
+                <p id="pais-ayuda" className="mt-1.5 text-[16px] leading-snug text-[var(--text-secondary)]">
+                  {ajustes.impuestoTasa > 0 ? `${ajustes.impuestoNombre} del ${ajustes.impuestoTasa}%` : 'Sin impuesto'} y WhatsApp +{ajustes.prefijoTelefono}. Lo cambias cuando quieras en Negocio.
+                </p>
+              </div>
 
               <p id="pregunta-oficio" className="mt-8 text-[16px] font-bold uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                 ¿Cuál es tu oficio?
@@ -473,7 +505,7 @@ export default function Onboarding() {
                 <section className="tarjeta p-4" style={{ borderLeft: '3px solid var(--accent)', ...cutCorner }}>
                   <h2 className="text-[18px] font-semibold">¿Tengo tiempo?</h2>
                   <p className="mt-2 text-[16px] leading-snug text-[var(--text-secondary)]">
-                    Elige precios, revisa el total y comparte por WhatsApp o PDF.
+                    Sí. Dictas el trabajo en el sitio, revisas el total y mandas el PDF por WhatsApp en pocos minutos, antes de irte.
                   </p>
                 </section>
                 <section className="tarjeta p-4" style={{ borderLeft: '3px solid var(--accent)', ...cutCorner }}>

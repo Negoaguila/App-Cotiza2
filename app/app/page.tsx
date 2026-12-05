@@ -8,11 +8,11 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ChevronRight, Mic, PenLine } from 'lucide-react';
+import { ChevronRight, Mic, PenLine, TrendingUp } from 'lucide-react';
 import { getDemoSession, type DemoSession } from '@/lib/demoSession';
 import { sembrarDatosSiHaceFalta, getCotizaciones, getPrecios, getClientes, type Cotizacion } from '@/lib/appData';
-import { paraSeguirHoy, resumenMes } from '@/lib/panel';
-import { CUPO_GRATIS, SEGUIMIENTO_DIAS, formatearMoneda, redondear } from '@/lib/plantilla';
+import { logrosMes, paraSeguirHoy, resumenMes } from '@/lib/panel';
+import { CUPO_GRATIS, NOMBRE_APP, SEGUIMIENTO_DIAS, formatearMoneda, redondear } from '@/lib/plantilla';
 import { useAjustes } from '@/lib/useAjustes';
 import { useCountUp } from '@/lib/useCountUp';
 import { BottomNav } from '@/components/app/BottomNav';
@@ -65,6 +65,7 @@ export default function Hoy() {
   const enMoneda = (cotizaciones ?? []).filter((c) => c.moneda === ajustes.moneda);
   const resumen = resumenMes(enMoneda, ahora);
   const seguir = paraSeguirHoy(enMoneda, ahora);
+  const logros = logrosMes(enMoneda, ahora);
   // Sin esta lista, una cotización recién creada no tendría entrada desde Hoy hasta pasar el plazo de seguimiento.
   const recientes = [...enMoneda].sort((a, b) => b.fechaISO.localeCompare(a.fechaISO)).slice(0, 5);
   const porCobrarAnimado = useCountUp(resumen.porCobrar);
@@ -164,6 +165,34 @@ export default function Hoy() {
             {enMoneda.some((c) => c.ejemplo) && (
               <p data-captura="oculto" className="mt-2 text-[16px] text-[var(--text-secondary)]">Las cifras incluyen una cotización de ejemplo. Bórrala cuando quieras.</p>
             )}
+            {/* Tu mes en la app: lo que ya ganaste usándola. Recordar el valor es lo que hace volver cada día. */}
+            <Entrada i={1} className="mt-4">
+              <section aria-labelledby="mes-titulo" className="tarjeta p-4" style={{ borderLeft: '3px solid var(--accent)', ...cutCorner }}>
+                <h2 id="mes-titulo" className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--text-secondary)]">
+                  <TrendingUp size={14} aria-hidden="true" className="text-[var(--accent-text)]" />
+                  Tu mes en {NOMBRE_APP}
+                </h2>
+                {logros.nCobradas > 0 ? (
+                  <p className="mt-2 text-[18px] font-semibold leading-snug">
+                    Cobraste <span className="cifra text-[22px] font-bold [font-family:var(--font-display)]">{dinero(logros.cobrado)}</span>{' '}
+                    en {logros.nCobradas} {logros.nCobradas === 1 ? 'trabajo' : 'trabajos'}.
+                  </p>
+                ) : logros.nAceptadas > 0 ? (
+                  <p className="mt-2 text-[18px] font-semibold leading-snug">
+                    Te aceptaron {logros.nAceptadas} de {logros.nCreadas} {logros.nCreadas === 1 ? 'cotización' : 'cotizaciones'}. Márcalas como cobradas cuando te paguen.
+                  </p>
+                ) : (
+                  <p className="mt-2 text-[16px] leading-snug text-[var(--text-secondary)]">
+                    Cuando un cliente acepte o te pague, márcalo en la cotización y aquí verás lo que vas ganando este mes.
+                  </p>
+                )}
+                {logros.nCreadas > 0 && (
+                  <p className="mt-1 text-[16px] text-[var(--text-secondary)]">
+                    {logros.nCreadas} {logros.nCreadas === 1 ? 'cotización creada' : 'cotizaciones creadas'} · {logros.tasaAceptacion}% aceptadas
+                  </p>
+                )}
+              </section>
+            </Entrada>
           </>
         )}
         </div>

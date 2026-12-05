@@ -200,7 +200,7 @@ export function Oferta({
               {/* Recordatorio corto del anual — evita que en mobile haya que
                   scrollear hacia arriba para comparar (usabilidad, 6ª pasada) */}
               <p className="mt-1 text-[16px] text-[var(--text-secondary)]">
-                El anual sale en {anual.precioMes}/mes
+                Pagando el año sale en {anual.precioMes}/mes · {anual.ahorro.split(':')[0]}
               </p>
             </div>
             <Features items={mensual.features} origen="Oferta → mensual" />

@@ -72,3 +72,37 @@ export function totalesCliente(cotizaciones: Basica[]): TotalesCliente {
   }
   return t;
 }
+
+export interface LogrosMes {
+  /** Cobrado este mes (cotizaciones marcadas como cobradas en el mes en curso). */
+  cobrado: number;
+  nCobradas: number;
+  /** De las cotizaciones creadas este mes, cuántas aceptó el cliente (aceptadas o ya cobradas). */
+  nAceptadas: number;
+  nCreadas: number;
+  /** % de aceptación de las creadas este mes (0 si no hay). */
+  tasaAceptacion: number;
+}
+
+function delMes(iso: string | undefined, ahora: Date): boolean {
+  if (!iso) return false;
+  const f = new Date(iso);
+  return f.getFullYear() === ahora.getFullYear() && f.getMonth() === ahora.getMonth();
+}
+
+/** "Tu mes en la app": lo que la persona ya ganó usándola. Recordar el valor es la mejor defensa contra cancelar. */
+export function logrosMes(cotizaciones: Basica[], ahora: Date): LogrosMes {
+  const r: LogrosMes = { cobrado: 0, nCobradas: 0, nAceptadas: 0, nCreadas: 0, tasaAceptacion: 0 };
+  for (const c of cotizaciones) {
+    if (c.estado === 'cobrada' && delMes(c.fechasEstado?.cobrada ?? c.fechaISO, ahora)) {
+      r.cobrado += c.total;
+      r.nCobradas++;
+    }
+    if (delMes(c.fechaISO, ahora)) {
+      r.nCreadas++;
+      if (c.estado === 'aceptada' || c.estado === 'cobrada') r.nAceptadas++;
+    }
+  }
+  r.tasaAceptacion = r.nCreadas ? Math.round((r.nAceptadas / r.nCreadas) * 100) : 0;
+  return r;
+}

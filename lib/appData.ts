@@ -97,6 +97,14 @@ export function getAjustes(): Ajustes {
   // La moneda es siempre la de la plantilla (USD), aunque se haya guardado otra en una versión anterior.
   return { ...AJUSTES_DEFAULT, ...leer<Partial<Ajustes>>(KEYS.ajustes, {}), moneda: MONEDA_PLANTILLA };
 }
+/** true si el negocio ya guardó sus ajustes alguna vez (país, marca…): así no se pisa una elección hecha. */
+export function tieneAjustesGuardados(): boolean {
+  try {
+    return typeof window !== 'undefined' && window.localStorage.getItem(KEYS.ajustes) !== null;
+  } catch {
+    return false;
+  }
+}
 export function guardarAjustes(patch: Partial<Ajustes>): Ajustes {
   const next = { ...getAjustes(), ...patch };
   escribir(KEYS.ajustes, next);
