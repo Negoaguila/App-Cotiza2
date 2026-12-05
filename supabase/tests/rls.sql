@@ -176,12 +176,14 @@ exception when sqlstate '42501' then
 end $$;
 
 -- 11. Toda función de public fija su search_path (CY-14), incluida al_crear_negocio y aplicar_evento_hotmart.
+--     Supabase crea por su cuenta rls_auto_enable en public con search_path=pg_catalog (también fijo y seguro):
+--     se acepta cualquier search_path fijo, no solo "public".
 do $$
 declare f record; n int := 0;
 begin
   for f in select p.proname, p.proconfig from pg_proc p where p.pronamespace = 'public'::regnamespace loop
     n := n + 1;
-    if f.proconfig is null or not ('search_path=public' = any(f.proconfig)) then
+    if f.proconfig is null or not exists (select 1 from unnest(f.proconfig) c where c like 'search_path=%') then
       raise exception 'FALLO: % sin search_path fijo', f.proname using errcode = 'XX000';
     end if;
   end loop;
